@@ -1,0 +1,3613 @@
+{
+  "id": "fastapi-demo",
+  "title": "FastAPI: 21-day practical bootcamp",
+  "status": "ready",
+  "message": "Curated example course",
+  "model": "Curated curriculum",
+  "videos": [],
+  "total_days": 21,
+  "study_minutes": 270,
+  "created": "2026-12-28",
+  "lessons": [
+    {
+      "id": 1,
+      "title": "FastAPI fundamentals",
+      "summary": "Create and run your first API on macOS. A route couples an HTTP method and path to a Python function. Type annotations validate input; dictionaries serialize to JSON. Use reload only in development.",
+      "objectives": [
+        "REST",
+        "virtual environments",
+        "Uvicorn",
+        "HTTP and OpenAPI"
+      ],
+      "notes": [
+        "Create and run your first API on macOS. A route couples an HTTP method and path to a Python function. Type annotations validate input; dictionaries serialize to JSON. Use reload only in development.",
+        "Starter reference (adapt to your project):\npython3 -m venv .venv\nsource .venv/bin/activate\npip install 'fastapi[standard]'\nuvicorn main:app --reload"
+      ],
+      "exercises": [
+        {
+          "title": "Create /welcome with name, role and goal",
+          "task": "Implement or demonstrate: Create /welcome with name, role and goal. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create /users/{user_id} with integer validation",
+          "task": "Implement or demonstrate: Create /users/{user_id} with integer validation. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Build calculator query endpoints and handle division by zero",
+          "task": "Implement or demonstrate: Build calculator query endpoints and handle division by zero. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create a 10-product list with price filter",
+          "task": "Implement or demonstrate: Create a 10-product list with price filter. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Return pending and completed tasks",
+          "task": "Implement or demonstrate: Return pending and completed tasks. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · Initialize repository: Create GET /, /health, /tasks and /tasks/{id}.",
+      "criteria": [
+        "The API starts locally",
+        "Swagger lists the routes",
+        "invalid IDs return validation errors",
+        "missing tasks return 404."
+      ],
+      "quiz": [
+        {
+          "question": "Which HTTP method retrieves a resource without changing it?",
+          "options": [
+            "GET",
+            "POST",
+            "DELETE",
+            "PATCH"
+          ],
+          "answer": 0,
+          "explanation": "GET is normally safe and does not change resource state."
+        },
+        {
+          "question": "Which tool runs an ASGI application?",
+          "options": [
+            "psql",
+            "Uvicorn",
+            "Alembic",
+            "Pydantic"
+          ],
+          "answer": 1,
+          "explanation": "Uvicorn accepts requests and runs FastAPI."
+        },
+        {
+          "question": "What isolates Python packages?",
+          "options": [
+            "A Docker volume",
+            "An HTTP header",
+            "Virtual environment",
+            "A database schema"
+          ],
+          "answer": 2,
+          "explanation": "A venv keeps dependencies project-specific."
+        },
+        {
+          "question": "Where is Swagger UI by default?",
+          "options": [
+            "/health",
+            "/redoc",
+            "/api",
+            "/docs"
+          ],
+          "answer": 3,
+          "explanation": "FastAPI supplies interactive Swagger UI at /docs."
+        },
+        {
+          "question": "What does a returned dict become by default?",
+          "options": [
+            "JSON",
+            "SQL",
+            "XML",
+            "HTML"
+          ],
+          "answer": 0,
+          "explanation": "FastAPI serializes dictionaries into JSON responses."
+        },
+        {
+          "question": "Which parameter appears in /users/{id}?",
+          "options": [
+            "Cookie",
+            "Path",
+            "Query",
+            "Body"
+          ],
+          "answer": 1,
+          "explanation": "The parameter occupies a variable URL segment."
+        },
+        {
+          "question": "What does ?limit=10 represent?",
+          "options": [
+            "Method",
+            "Status code",
+            "Query parameter",
+            "Path parameter"
+          ],
+          "answer": 2,
+          "explanation": "Query parameters follow the question mark."
+        },
+        {
+          "question": "Invalid integer supplied to an int route parameter?",
+          "options": [
+            "200",
+            "404",
+            "500",
+            "422"
+          ],
+          "answer": 3,
+          "explanation": "Type validation normally returns 422."
+        },
+        {
+          "question": "Which method usually creates a task?",
+          "options": [
+            "POST",
+            "GET",
+            "HEAD",
+            "OPTIONS"
+          ],
+          "answer": 0,
+          "explanation": "POST submits a new resource representation."
+        },
+        {
+          "question": "What does OpenAPI describe?",
+          "options": [
+            "Source control",
+            "Paths, inputs and responses",
+            "Database backups",
+            "Password hashing"
+          ],
+          "answer": 1,
+          "explanation": "Clients use the API contract."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 0,
+      "end": 4049,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 2,
+      "title": "Pydantic & CRUD",
+      "summary": "Define separate input and output models. Use Field constraints and model_dump() in Pydantic v2. POST creates, PUT replaces, PATCH partially updates, DELETE removes. Select appropriate status codes and handle missing resources.",
+      "objectives": [
+        "Request schemas",
+        "validation and status codes"
+      ],
+      "notes": [
+        "Define separate input and output models. Use Field constraints and model_dump() in Pydantic v2. POST creates, PUT replaces, PATCH partially updates, DELETE removes. Select appropriate status codes and handle missing resources.",
+        "Starter reference (adapt to your project):\nfrom pydantic import BaseModel, Field\nclass TaskCreate(BaseModel):\n    title: str = Field(min_length=1)\n    priority: int = Field(ge=1, le=5)\n    completed: bool = False"
+      ],
+      "exercises": [
+        {
+          "title": "Validate title and priority",
+          "task": "Implement or demonstrate: Validate title and priority. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create tasks with server-generated IDs",
+          "task": "Implement or demonstrate: Create tasks with server-generated IDs. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Implement PUT and PATCH separately",
+          "task": "Implement or demonstrate: Implement PUT and PATCH separately. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Return 404 for missing IDs",
+          "task": "Implement or demonstrate: Return 404 for missing IDs. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test invalid requests in Swagger",
+          "task": "Implement or demonstrate: Test invalid requests in Swagger. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · CRUD: Implement POST /tasks, GET collection and individual, PUT/PATCH and DELETE.",
+      "criteria": [
+        "Successful creation returns 201",
+        "invalid data returns 422",
+        "deletion returns 204 without a body."
+      ],
+      "quiz": [
+        {
+          "question": "Which v2 method converts a model to a dict?",
+          "options": [
+            "dictify()",
+            "to_sql()",
+            "model_json()",
+            "model_dump()"
+          ],
+          "answer": 3,
+          "explanation": "Pydantic v2 recommends model_dump()."
+        },
+        {
+          "question": "Which status for a newly created resource?",
+          "options": [
+            "201",
+            "204",
+            "401",
+            "500"
+          ],
+          "answer": 0,
+          "explanation": "201 Created indicates successful creation."
+        },
+        {
+          "question": "Which status for a missing task?",
+          "options": [
+            "422",
+            "404",
+            "401",
+            "200"
+          ],
+          "answer": 1,
+          "explanation": "404 indicates the resource does not exist."
+        },
+        {
+          "question": "Which method normally partially updates a resource?",
+          "options": [
+            "HEAD",
+            "DELETE",
+            "PATCH",
+            "GET"
+          ],
+          "answer": 2,
+          "explanation": "PATCH specifies partial changes."
+        },
+        {
+          "question": "What does Field(ge=1) validate?",
+          "options": [
+            "Exactly 1",
+            "String length 1",
+            "Unique value",
+            "Value at least 1"
+          ],
+          "answer": 3,
+          "explanation": "ge means greater than or equal to."
+        },
+        {
+          "question": "Which response is expected for successful no-content deletion?",
+          "options": [
+            "204 with no body",
+            "201 with JSON",
+            "422 with list",
+            "301 with body"
+          ],
+          "answer": 0,
+          "explanation": "204 responses must not contain a message body."
+        },
+        {
+          "question": "Why use a separate output model?",
+          "options": [
+            "Run a server",
+            "Control returned fields",
+            "Open SQL connections",
+            "Add a primary key"
+          ],
+          "answer": 1,
+          "explanation": "Response models constrain public data."
+        },
+        {
+          "question": "Which API status is typical for invalid body validation?",
+          "options": [
+            "200",
+            "502",
+            "422",
+            "403"
+          ],
+          "answer": 2,
+          "explanation": "FastAPI handles schema validation before executing the endpoint."
+        },
+        {
+          "question": "Where should task IDs come from for new records?",
+          "options": [
+            "Client password",
+            "HTTP method",
+            "URL fragment",
+            "Server or database"
+          ],
+          "answer": 3,
+          "explanation": "Server-side identifiers reduce collisions and avoid trusting clients."
+        },
+        {
+          "question": "How do you distinguish omitted PATCH fields?",
+          "options": [
+            "model_dump(exclude_unset=True)",
+            "model_dump() only",
+            "int()",
+            "str()"
+          ],
+          "answer": 0,
+          "explanation": "exclude_unset removes fields not supplied by the caller."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/tutorial/body/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 4049,
+      "end": 8651,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 3,
+      "title": "PostgreSQL foundations",
+      "summary": "Design tables before writing application code. Use a primary key for identity, unique email for users, NOT NULL for required fields and foreign keys for relationships. Use a local PostgreSQL installation or container.",
+      "objectives": [
+        "Tables",
+        "data types",
+        "constraints and relational design"
+      ],
+      "notes": [
+        "Design tables before writing application code. Use a primary key for identity, unique email for users, NOT NULL for required fields and foreign keys for relationships. Use a local PostgreSQL installation or container.",
+        "Starter reference (adapt to your project):\nCREATE TABLE users (\n  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  email text NOT NULL UNIQUE\n);"
+      ],
+      "exercises": [
+        {
+          "title": "Create a database",
+          "task": "Implement or demonstrate: Create a database. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Design users, categories and tasks",
+          "task": "Implement or demonstrate: Design users, categories and tasks. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Choose column types and constraints",
+          "task": "Implement or demonstrate: Choose column types and constraints. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Insert 30 sample tasks",
+          "task": "Implement or demonstrate: Insert 30 sample tasks. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Inspect tables using psql or pgAdmin",
+          "task": "Implement or demonstrate: Inspect tables using psql or pgAdmin. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · Database schema: Write schema.sql and seed.sql.",
+      "criteria": [
+        "Schema runs from scratch",
+        "duplicate emails fail",
+        "task records have valid categories and owners."
+      ],
+      "quiz": [
+        {
+          "question": "What uniquely identifies a row?",
+          "options": [
+            "Comment",
+            "Default value",
+            "Primary key",
+            "Foreign key alone"
+          ],
+          "answer": 2,
+          "explanation": "A primary key is unique and non-null."
+        },
+        {
+          "question": "What prevents duplicate emails in the DB?",
+          "options": [
+            "SELECT only",
+            "Nullable column",
+            "ORDER BY",
+            "UNIQUE constraint"
+          ],
+          "answer": 3,
+          "explanation": "The database enforces uniqueness even for concurrent writes."
+        },
+        {
+          "question": "What enforces valid user ownership references?",
+          "options": [
+            "Foreign key",
+            "Index only",
+            "JSON serialization",
+            "String formatting"
+          ],
+          "answer": 0,
+          "explanation": "A foreign key references an existing key."
+        },
+        {
+          "question": "What column type is preferable for true/false?",
+          "options": [
+            "bytea",
+            "boolean",
+            "text",
+            "timestamp"
+          ],
+          "answer": 1,
+          "explanation": "Boolean directly represents true and false."
+        },
+        {
+          "question": "What does NOT NULL enforce?",
+          "options": [
+            "Value is unique",
+            "Value is an email",
+            "Value must be present",
+            "Value must equal zero"
+          ],
+          "answer": 2,
+          "explanation": "NULL is disallowed."
+        },
+        {
+          "question": "Which SQL statement creates a table?",
+          "options": [
+            "SELECT TABLE",
+            "ADD DATABASE",
+            "INSERT SCHEMA",
+            "CREATE TABLE"
+          ],
+          "answer": 3,
+          "explanation": "CREATE TABLE defines columns and constraints."
+        },
+        {
+          "question": "What is a schema in PostgreSQL?",
+          "options": [
+            "Namespace for objects",
+            "HTTP response",
+            "Storage volume",
+            "User password"
+          ],
+          "answer": 0,
+          "explanation": "Schemas organize database objects."
+        },
+        {
+          "question": "Which constraint can restrict priority to 1–5?",
+          "options": [
+            "GROUP BY",
+            "CHECK",
+            "ORDER BY",
+            "OFFSET"
+          ],
+          "answer": 1,
+          "explanation": "CHECK evaluates a predicate for each row."
+        },
+        {
+          "question": "What does GENERATED AS IDENTITY do?",
+          "options": [
+            "Delete rows",
+            "Create a foreign key",
+            "Database generates IDs",
+            "Encrypt data"
+          ],
+          "answer": 2,
+          "explanation": "Identity columns assign sequence-backed values."
+        },
+        {
+          "question": "Why include a seed script?",
+          "options": [
+            "Hide credentials",
+            "Replace all migrations",
+            "Run Swagger",
+            "Reproducible sample data"
+          ],
+          "answer": 3,
+          "explanation": "Seeds make local experiments repeatable."
+        }
+      ],
+      "doc": "https://www.postgresql.org/docs/current/tutorial.html",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 8651,
+      "end": 11530,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 4,
+      "title": "SQL & Python integration",
+      "summary": "Use SELECT, WHERE, LIKE, ORDER BY, LIMIT and OFFSET. Use parameter placeholders rather than string formatting for untrusted values. Commit successful writes and roll back failed transactions.",
+      "objectives": [
+        "Queries",
+        "pagination",
+        "transactions and Psycopg"
+      ],
+      "notes": [
+        "Use SELECT, WHERE, LIKE, ORDER BY, LIMIT and OFFSET. Use parameter placeholders rather than string formatting for untrusted values. Commit successful writes and roll back failed transactions.",
+        "Starter reference (adapt to your project):\nimport psycopg\nwith psycopg.connect(conninfo) as conn:\n    with conn.cursor() as cur:\n        cur.execute('SELECT * FROM tasks WHERE id = %s', (task_id,))\n        row = cur.fetchone()"
+      ],
+      "exercises": [
+        {
+          "title": "Write 20 queries with filters and sorting",
+          "task": "Implement or demonstrate: Write 20 queries with filters and sorting. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Use parameterized inserts",
+          "task": "Implement or demonstrate: Use parameterized inserts. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Paginate ordered results",
+          "task": "Implement or demonstrate: Paginate ordered results. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Simulate transaction rollback",
+          "task": "Implement or demonstrate: Simulate transaction rollback. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Replace list storage with database CRUD",
+          "task": "Implement or demonstrate: Replace list storage with database CRUD. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · Persistent API: Connect the API to PostgreSQL via Psycopg 3.",
+      "criteria": [
+        "Data survives restarts",
+        "invalid SQL input is treated as data",
+        "updates and deletes report missing rows."
+      ],
+      "quiz": [
+        {
+          "question": "How should user values enter SQL?",
+          "options": [
+            "Hard-coded quotes",
+            "Parameterized placeholders",
+            "String interpolation",
+            "Concatenation"
+          ],
+          "answer": 1,
+          "explanation": "Bind values separately to avoid SQL injection."
+        },
+        {
+          "question": "Which clause filters rows?",
+          "options": [
+            "ORDER BY",
+            "LIMIT only",
+            "WHERE",
+            "GROUP BY"
+          ],
+          "answer": 2,
+          "explanation": "WHERE applies row predicates."
+        },
+        {
+          "question": "Which clause controls result order?",
+          "options": [
+            "WHERE",
+            "VALUES",
+            "CREATE",
+            "ORDER BY"
+          ],
+          "answer": 3,
+          "explanation": "SQL results are not ordered by default."
+        },
+        {
+          "question": "What does LIMIT do?",
+          "options": [
+            "Caps returned rows",
+            "Locks a table",
+            "Drops a column",
+            "Changes type"
+          ],
+          "answer": 0,
+          "explanation": "LIMIT bounds the result set."
+        },
+        {
+          "question": "What does OFFSET do?",
+          "options": [
+            "Deletes records",
+            "Skips rows",
+            "Sorts ascending",
+            "Counts records"
+          ],
+          "answer": 1,
+          "explanation": "OFFSET skips a number of rows."
+        },
+        {
+          "question": "Which operator matches text patterns?",
+          "options": [
+            "VALUES",
+            "ALTER",
+            "LIKE",
+            "INTO"
+          ],
+          "answer": 2,
+          "explanation": "LIKE supports wildcard pattern matching."
+        },
+        {
+          "question": "What does COMMIT do?",
+          "options": [
+            "Rolls back all changes",
+            "Creates a schema",
+            "Returns JSON",
+            "Makes transaction changes durable"
+          ],
+          "answer": 3,
+          "explanation": "Successful writes are committed."
+        },
+        {
+          "question": "What should follow a transaction failure?",
+          "options": [
+            "Rollback",
+            "Blind commit",
+            "Delete the database",
+            "Ignore the error"
+          ],
+          "answer": 0,
+          "explanation": "Rollback restores an usable transaction state."
+        },
+        {
+          "question": "How does IN work?",
+          "options": [
+            "Creates an index",
+            "Matches one of a set of values",
+            "Matches all rows always",
+            "Returns column names"
+          ],
+          "answer": 1,
+          "explanation": "IN tests membership."
+        },
+        {
+          "question": "Why sort paginated results deterministically?",
+          "options": [
+            "Remove need for indexes",
+            "Change data types",
+            "Prevent unstable page membership",
+            "Encrypt the results"
+          ],
+          "answer": 2,
+          "explanation": "Stable ordering prevents arbitrary movement between pages."
+        }
+      ],
+      "doc": "https://www.psycopg.org/psycopg3/docs/basic/params.html",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 11530,
+      "end": 16278,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 5,
+      "title": "SQLAlchemy ORM",
+      "summary": "Use SQLAlchemy 2.x DeclarativeBase, Mapped and mapped_column. A session tracks changes and transactions. Provide request-scoped sessions through FastAPI dependencies; close sessions reliably.",
+      "objectives": [
+        "ORM mapping",
+        "engine",
+        "session and dependencies"
+      ],
+      "notes": [
+        "Use SQLAlchemy 2.x DeclarativeBase, Mapped and mapped_column. A session tracks changes and transactions. Provide request-scoped sessions through FastAPI dependencies; close sessions reliably.",
+        "Starter reference (adapt to your project):\nfrom sqlalchemy import select\nfrom sqlalchemy.orm import Session\nwith Session(engine) as session:\n    tasks = session.scalars(select(Task)).all()"
+      ],
+      "exercises": [
+        {
+          "title": "Map Task and User models",
+          "task": "Implement or demonstrate: Map Task and User models. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create a session dependency",
+          "task": "Implement or demonstrate: Create a session dependency. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Query with select()",
+          "task": "Implement or demonstrate: Query with select(). Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Implement update with commit and refresh",
+          "task": "Implement or demonstrate: Implement update with commit and refresh. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Handle failed transactions with rollback",
+          "task": "Implement or demonstrate: Handle failed transactions with rollback. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · ORM refactor: Replace raw SQL CRUD with SQLAlchemy.",
+      "criteria": [
+        "Routes reuse a session dependency",
+        "persistent CRUD behavior remains unchanged",
+        "database errors are handled safely."
+      ],
+      "quiz": [
+        {
+          "question": "Modern SQLAlchemy selection uses?",
+          "options": [
+            "select(Model)",
+            "Model.select_all()",
+            "psql()",
+            "get_json()"
+          ],
+          "answer": 0,
+          "explanation": "SQLAlchemy 2.x uses select constructs."
+        },
+        {
+          "question": "What does a session manage?",
+          "options": [
+            "Migration history only",
+            "Unit of work and transaction",
+            "HTTP sockets only",
+            "JWT expiration"
+          ],
+          "answer": 1,
+          "explanation": "Sessions track ORM state and operations."
+        },
+        {
+          "question": "What does session.add() do?",
+          "options": [
+            "Deletes all rows",
+            "Refreshes an object",
+            "Stages a mapped object",
+            "Immediately commits"
+          ],
+          "answer": 2,
+          "explanation": "A staged object is flushed during transaction processing."
+        },
+        {
+          "question": "When is commit needed?",
+          "options": [
+            "To parse JSON",
+            "To create a Python type",
+            "To start Uvicorn",
+            "To persist transaction changes"
+          ],
+          "answer": 3,
+          "explanation": "Commit finalizes changes."
+        },
+        {
+          "question": "Why call refresh after commit?",
+          "options": [
+            "Reload generated database state",
+            "Recreate every table",
+            "Reset server",
+            "Encrypt a password"
+          ],
+          "answer": 0,
+          "explanation": "Refresh reloads state from storage."
+        },
+        {
+          "question": "Which scope is usually appropriate for a FastAPI DB session?",
+          "options": [
+            "Per operating system",
+            "Per request",
+            "Global shared session",
+            "Per entire deployment"
+          ],
+          "answer": 1,
+          "explanation": "Request-scoped sessions avoid unsafe state sharing."
+        },
+        {
+          "question": "What happens on integrity failure?",
+          "options": [
+            "Ignore and continue",
+            "Delete schema",
+            "Rollback before reuse",
+            "Always retry commit immediately"
+          ],
+          "answer": 2,
+          "explanation": "A failed transaction must be rolled back."
+        },
+        {
+          "question": "What is mapped_column used for?",
+          "options": [
+            "API path mapping",
+            "HTML generation",
+            "JWT claims",
+            "ORM column mapping"
+          ],
+          "answer": 3,
+          "explanation": "It configures mapped database attributes."
+        },
+        {
+          "question": "What does session.scalars(select(Task)) produce?",
+          "options": [
+            "Scalar mapped results",
+            "A password hash",
+            "A migration file",
+            "An HTTP status"
+          ],
+          "answer": 0,
+          "explanation": "Scalars returns entity values rather than row wrappers."
+        },
+        {
+          "question": "Why use dependency injection for sessions?",
+          "options": [
+            "Remove constraints",
+            "Centralize lifecycle and facilitate tests",
+            "Skip database transactions",
+            "Allow secret exposure"
+          ],
+          "answer": 1,
+          "explanation": "Dependencies manage setup and cleanup."
+        }
+      ],
+      "doc": "https://docs.sqlalchemy.org/en/20/tutorial/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 16278,
+      "end": 19701,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 6,
+      "title": "Response schemas & registration",
+      "summary": "Separate request schemas from public response schemas. Pydantic v2 uses ConfigDict(from_attributes=True). Hash passwords with Argon2 through pwdlib; store hashes only. Enforce unique email in the database and handle conflicts.",
+      "objectives": [
+        "Serialization",
+        "password hashing and account creation"
+      ],
+      "notes": [
+        "Separate request schemas from public response schemas. Pydantic v2 uses ConfigDict(from_attributes=True). Hash passwords with Argon2 through pwdlib; store hashes only. Enforce unique email in the database and handle conflicts.",
+        "Starter reference (adapt to your project):\nfrom pwdlib import PasswordHash\npassword_hash = PasswordHash.recommended()\nhashed = password_hash.hash(password)"
+      ],
+      "exercises": [
+        {
+          "title": "Validate email with EmailStr",
+          "task": "Implement or demonstrate: Validate email with EmailStr. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create UserCreate and UserPublic models",
+          "task": "Implement or demonstrate: Create UserCreate and UserPublic models. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Hash and verify passwords",
+          "task": "Implement or demonstrate: Hash and verify passwords. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Handle duplicate email conflicts",
+          "task": "Implement or demonstrate: Handle duplicate email conflicts. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Verify responses never contain hashes",
+          "task": "Implement or demonstrate: Verify responses never contain hashes. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · Registration: Implement POST /users and GET /users/{id} with public schemas.",
+      "criteria": [
+        "Creation returns 201",
+        "duplicates return 409",
+        "passwords and hashes cannot leak."
+      ],
+      "quiz": [
+        {
+          "question": "Which password hashing approach is preferred here?",
+          "options": [
+            "Plain text",
+            "Base64",
+            "MD5",
+            "Argon2 via pwdlib"
+          ],
+          "answer": 3,
+          "explanation": "Argon2 is a password hashing algorithm."
+        },
+        {
+          "question": "What can a password hash normally be used for?",
+          "options": [
+            "Verify a supplied password",
+            "Decrypt to plaintext",
+            "Generate a JWT secret",
+            "Store public profile"
+          ],
+          "answer": 0,
+          "explanation": "Verification checks candidate passwords against the hash."
+        },
+        {
+          "question": "What replaces orm_mode in Pydantic v2?",
+          "options": [
+            "from_json=False",
+            "from_attributes=True",
+            "sql_mode=True",
+            "orm_enabled=1"
+          ],
+          "answer": 1,
+          "explanation": "It enables reading attributes from objects."
+        },
+        {
+          "question": "What should UserPublic omit?",
+          "options": [
+            "Public email if needed",
+            "Display name",
+            "Password and hash",
+            "Public ID"
+          ],
+          "answer": 2,
+          "explanation": "Credentials must not enter public outputs."
+        },
+        {
+          "question": "How do you robustly prevent duplicate emails?",
+          "options": [
+            "Frontend only",
+            "Read once at startup",
+            "Disable validation",
+            "Database unique constraint"
+          ],
+          "answer": 3,
+          "explanation": "Database uniqueness handles concurrent inserts."
+        },
+        {
+          "question": "Which status suits a duplicate registration conflict?",
+          "options": [
+            "409",
+            "201",
+            "204",
+            "502"
+          ],
+          "answer": 0,
+          "explanation": "409 represents a conflict with existing state."
+        },
+        {
+          "question": "What does EmailStr validate?",
+          "options": [
+            "Database availability",
+            "Email format",
+            "Inbox ownership",
+            "Password strength"
+          ],
+          "answer": 1,
+          "explanation": "Format validation is not proof of ownership."
+        },
+        {
+          "question": "Why separate UserCreate and UserPublic?",
+          "options": [
+            "Avoid serialization",
+            "Store clear passwords",
+            "Different input and output fields",
+            "Disable API validation"
+          ],
+          "answer": 2,
+          "explanation": "Input may include private fields not appropriate for output."
+        },
+        {
+          "question": "How should failed login messages be phrased?",
+          "options": [
+            "Reveal whether email exists",
+            "Return hash",
+            "Return secret key",
+            "Generic invalid credentials"
+          ],
+          "answer": 3,
+          "explanation": "Generic errors reduce account enumeration."
+        },
+        {
+          "question": "Which operation verifies password hashes?",
+          "options": [
+            "password_hash.verify(...)",
+            "base64.decode(...)",
+            "jwt.decode(...)",
+            "select(...)"
+          ],
+          "answer": 0,
+          "explanation": "Password hashing libraries expose verification."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/tutorial/response-model/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 19701,
+      "end": 22633,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 7,
+      "title": "Modular architecture & review",
+      "summary": "Organize models, schemas, dependencies, services and routers. Keep main.py focused on app initialization. Use APIRouter prefixes and tags and avoid circular imports. Rebuild CRUD from memory before reviewing answers.",
+      "objectives": [
+        "APIRouter",
+        "boundaries and Week 1 assessment"
+      ],
+      "notes": [
+        "Organize models, schemas, dependencies, services and routers. Keep main.py focused on app initialization. Use APIRouter prefixes and tags and avoid circular imports. Rebuild CRUD from memory before reviewing answers.",
+        "Starter reference (adapt to your project):\nfrom fastapi import APIRouter\nrouter = APIRouter(prefix='/tasks', tags=['tasks'])\n# In main.py: app.include_router(router)"
+      ],
+      "exercises": [
+        {
+          "title": "Move routes into task and user routers",
+          "task": "Implement or demonstrate: Move routes into task and user routers. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Extract database dependency",
+          "task": "Implement or demonstrate: Extract database dependency. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Separate schemas from ORM models",
+          "task": "Implement or demonstrate: Separate schemas from ORM models. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Debug a route shadowing issue",
+          "task": "Implement or demonstrate: Debug a route shadowing issue. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Rebuild CRUD without the tutorial",
+          "task": "Implement or demonstrate: Rebuild CRUD without the tutorial. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · Week 1 release: Tag v0.1 and write setup instructions.",
+      "criteria": [
+        "A fresh clone can run with documented environment settings",
+        "all CRUD and registration smoke tests pass."
+      ],
+      "quiz": [
+        {
+          "question": "Which class groups route operations?",
+          "options": [
+            "WhisperModel",
+            "BaseSettings",
+            "APIRouter",
+            "Mapped"
+          ],
+          "answer": 2,
+          "explanation": "APIRouter groups routes."
+        },
+        {
+          "question": "How do you register a router?",
+          "options": [
+            "app.mount_db(router)",
+            "router.start()",
+            "uvicorn.add(router)",
+            "app.include_router(router)"
+          ],
+          "answer": 3,
+          "explanation": "The app includes its routes."
+        },
+        {
+          "question": "What is a prefix for?",
+          "options": [
+            "Common path for related routes",
+            "A password salt",
+            "A database migration",
+            "A server port"
+          ],
+          "answer": 0,
+          "explanation": "Prefixes keep URL paths consistent."
+        },
+        {
+          "question": "What are router tags used for?",
+          "options": [
+            "Set worker count",
+            "Organize generated docs",
+            "Encrypt bodies",
+            "Create foreign keys"
+          ],
+          "answer": 1,
+          "explanation": "Tags group operations in API documentation."
+        },
+        {
+          "question": "Where should DB session lifecycle live?",
+          "options": [
+            "HTML template",
+            "JWT token header",
+            "Reusable dependency",
+            "Every response model"
+          ],
+          "answer": 2,
+          "explanation": "A dependency centralizes sessions."
+        },
+        {
+          "question": "What belongs in a service layer?",
+          "options": [
+            "Only static CSS",
+            "Database passwords in source",
+            "All HTML",
+            "Business logic"
+          ],
+          "answer": 3,
+          "explanation": "Services hold business operations."
+        },
+        {
+          "question": "What is a circular import?",
+          "options": [
+            "Modules depend on one another at import time",
+            "A SQL constraint",
+            "A server restart",
+            "A test assertion"
+          ],
+          "answer": 0,
+          "explanation": "Circular dependencies can prevent module initialization."
+        },
+        {
+          "question": "How should config secrets be handled?",
+          "options": [
+            "Place in public docs",
+            "Environment configuration",
+            "Hard-code in main.py",
+            "Commit private .env"
+          ],
+          "answer": 1,
+          "explanation": "Environment config avoids publishing secrets."
+        },
+        {
+          "question": "What can route ordering affect?",
+          "options": [
+            "Hashing algorithm",
+            "Container networking",
+            "Matching specific vs variable paths",
+            "Primary key size"
+          ],
+          "answer": 2,
+          "explanation": "A broad parameter route may shadow others."
+        },
+        {
+          "question": "What validates a fresh-clone release?",
+          "options": [
+            "Only screenshot UI",
+            "Skip testing",
+            "Delete version history",
+            "Follow README from a clean environment"
+          ],
+          "answer": 3,
+          "explanation": "Reproducibility is part of maintainability."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 22633,
+      "end": 23569,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 8,
+      "title": "JWT authentication",
+      "summary": "Use pwdlib to verify credentials and PyJWT to sign a short-lived access token. Validate signature, algorithm and expiration; load the user from sub. Do not put secrets in JWT payloads. For this first-party learning exercise use OAuth2PasswordRequestForm; production delegated identity should use an appropriate OIDC flow.",
+      "objectives": [
+        "Login",
+        "bearer tokens and protected endpoints"
+      ],
+      "notes": [
+        "Use pwdlib to verify credentials and PyJWT to sign a short-lived access token. Validate signature, algorithm and expiration; load the user from sub. Do not put secrets in JWT payloads. For this first-party learning exercise use OAuth2PasswordRequestForm; production delegated identity should use an appropriate OIDC flow.",
+        "Starter reference (adapt to your project):\nimport jwt\nfrom datetime import datetime, timedelta, timezone\nclaims = {'sub': str(user.id), 'exp': datetime.now(timezone.utc) + timedelta(minutes=15)}\ntoken = jwt.encode(claims, secret, algorithm='HS256')"
+      ],
+      "exercises": [
+        {
+          "title": "Implement POST /login",
+          "task": "Implement or demonstrate: Implement POST /login. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create access token validation",
+          "task": "Implement or demonstrate: Create access token validation. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Protect GET /users/me",
+          "task": "Implement or demonstrate: Protect GET /users/me. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test expired and invalid signatures",
+          "task": "Implement or demonstrate: Test expired and invalid signatures. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Add WWW-Authenticate on 401",
+          "task": "Implement or demonstrate: Add WWW-Authenticate on 401. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · Authentication: Secure TaskFlow routes using a current-user dependency.",
+      "criteria": [
+        "Valid credentials return a bearer token",
+        "invalid/expired tokens produce 401",
+        "secrets live in environment settings."
+      ],
+      "quiz": [
+        {
+          "question": "What does JWT exp describe?",
+          "options": [
+            "DB host",
+            "Expiration time",
+            "Encrypted password",
+            "API version"
+          ],
+          "answer": 1,
+          "explanation": "The claim limits token lifetime."
+        },
+        {
+          "question": "What must be checked before trusting JWT claims?",
+          "options": [
+            "Only token color",
+            "Only Base64 text",
+            "Signature and relevant claims",
+            "Only token length"
+          ],
+          "answer": 2,
+          "explanation": "Verification determines authenticity and validity."
+        },
+        {
+          "question": "What does JWT sub normally identify?",
+          "options": [
+            "HTTP port",
+            "Token secret",
+            "SQL table",
+            "Subject, usually user ID"
+          ],
+          "answer": 3,
+          "explanation": "sub identifies the principal."
+        },
+        {
+          "question": "Where is a bearer token normally sent?",
+          "options": [
+            "Authorization header",
+            "URL fragment",
+            "Database filename",
+            "CSS class"
+          ],
+          "answer": 0,
+          "explanation": "Authorization: Bearer is the common transport."
+        },
+        {
+          "question": "Which status indicates invalid authentication?",
+          "options": [
+            "204",
+            "401",
+            "201",
+            "404 always"
+          ],
+          "answer": 1,
+          "explanation": "401 is appropriate for missing/invalid credentials."
+        },
+        {
+          "question": "What should a JWT payload avoid?",
+          "options": [
+            "Expiry",
+            "Issuer when used",
+            "Sensitive secrets",
+            "Subject"
+          ],
+          "answer": 2,
+          "explanation": "Signed JWT payloads are readable."
+        },
+        {
+          "question": "What is OAuth2PasswordRequestForm used for?",
+          "options": [
+            "Hash passwords",
+            "Set CORS",
+            "Create tables",
+            "Receive username and password form data"
+          ],
+          "answer": 3,
+          "explanation": "It parses the compatible form fields."
+        },
+        {
+          "question": "How should the signing key be stored?",
+          "options": [
+            "Secret environment config",
+            "Public Git repo",
+            "Client JavaScript",
+            "Swagger example"
+          ],
+          "answer": 0,
+          "explanation": "Signing keys must be protected."
+        },
+        {
+          "question": "Why use short token lifetimes?",
+          "options": [
+            "Speed SQL joins",
+            "Limit exposure of stolen tokens",
+            "Avoid validating signatures",
+            "Replace all passwords"
+          ],
+          "answer": 1,
+          "explanation": "Expiry bounds how long a token is usable."
+        },
+        {
+          "question": "How should algorithms be verified?",
+          "options": [
+            "Use none",
+            "Disable signatures",
+            "Explicit allowlist in decoder",
+            "Trust token header blindly"
+          ],
+          "answer": 2,
+          "explanation": "Algorithm verification must be controlled by server."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 23569,
+      "end": 28233,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 9,
+      "title": "Relationships & authorization",
+      "summary": "A foreign key enforces referential integrity; an ORM relationship navigates related data. Derive owner_id from the authenticated user, not from a trusted request body. Scope every read, write and delete to that owner.",
+      "objectives": [
+        "Foreign keys",
+        "ownership and object access"
+      ],
+      "notes": [
+        "A foreign key enforces referential integrity; an ORM relationship navigates related data. Derive owner_id from the authenticated user, not from a trusted request body. Scope every read, write and delete to that owner.",
+        "Starter reference (adapt to your project):\nstatement = select(Task).where(Task.id == task_id, Task.owner_id == current_user.id)\ntask = session.scalar(statement)"
+      ],
+      "exercises": [
+        {
+          "title": "Add a user foreign key to tasks",
+          "task": "Implement or demonstrate: Add a user foreign key to tasks. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Backfill and migrate existing rows",
+          "task": "Implement or demonstrate: Backfill and migrate existing rows. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create tasks as current user",
+          "task": "Implement or demonstrate: Create tasks as current user. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test cross-user reads and edits",
+          "task": "Implement or demonstrate: Test cross-user reads and edits. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Choose cascade policy intentionally",
+          "task": "Implement or demonstrate: Choose cascade policy intentionally. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow · Ownership: Restrict all task operations to their owner.",
+      "criteria": [
+        "Two distinct accounts cannot read, update or delete each other's tasks",
+        "owner spoofing is ignored or rejected."
+      ],
+      "quiz": [
+        {
+          "question": "Where should owner_id come from?",
+          "options": [
+            "Authenticated user",
+            "Untrusted body",
+            "Random number",
+            "Query string chosen by client"
+          ],
+          "answer": 0,
+          "explanation": "Ownership derives from verified identity."
+        },
+        {
+          "question": "How to securely fetch a task?",
+          "options": [
+            "Check owner after returning",
+            "Filter by task and owner",
+            "Only task id",
+            "Return all data"
+          ],
+          "answer": 1,
+          "explanation": "Scope database access to the requesting identity."
+        },
+        {
+          "question": "Which relation links many tasks to one user?",
+          "options": [
+            "Many-to-many always",
+            "No relation",
+            "Many-to-one",
+            "One-to-zero"
+          ],
+          "answer": 2,
+          "explanation": "A task belongs to one user."
+        },
+        {
+          "question": "What does a foreign key enforce?",
+          "options": [
+            "All authentication",
+            "All authorization",
+            "Password strength",
+            "Referential integrity"
+          ],
+          "answer": 3,
+          "explanation": "FKs ensure referenced keys are valid."
+        },
+        {
+          "question": "What is a common cross-user access risk?",
+          "options": [
+            "Broken object-level authorization",
+            "Missing CSS",
+            "Incorrect page title",
+            "Stale migration name"
+          ],
+          "answer": 0,
+          "explanation": "Identifiers must not let users access others' objects."
+        },
+        {
+          "question": "What should unauthorized task updates do?",
+          "options": [
+            "Silently change owners",
+            "Reject even with valid login",
+            "Allow every authenticated user",
+            "Trust owner_id in body"
+          ],
+          "answer": 1,
+          "explanation": "Authentication alone never grants ownership."
+        },
+        {
+          "question": "When might 403 be appropriate?",
+          "options": [
+            "New resource created",
+            "No body",
+            "Identity known but action forbidden",
+            "JSON invalid"
+          ],
+          "answer": 2,
+          "explanation": "403 signals authorization failure."
+        },
+        {
+          "question": "What does cascade deletion control?",
+          "options": [
+            "JWT signing",
+            "HTTP caching",
+            "Token lifetime",
+            "Related row deletion behavior"
+          ],
+          "answer": 3,
+          "explanation": "Cascade policy determines effects on dependents."
+        },
+        {
+          "question": "What should two-user tests verify?",
+          "options": [
+            "Other account cannot read or mutate owned objects",
+            "Both users share password",
+            "Both own all tasks",
+            "Only one account exists"
+          ],
+          "answer": 0,
+          "explanation": "Negative ownership tests expose authorization errors."
+        },
+        {
+          "question": "What does ORM relationship provide?",
+          "options": [
+            "A DB backup",
+            "Navigation between related entities",
+            "An authorization guarantee",
+            "A password hash"
+          ],
+          "answer": 1,
+          "explanation": "Relations help access data but do not enforce access policy."
+        }
+      ],
+      "doc": "https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 28233,
+      "end": 31112,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 10,
+      "title": "Filtering & configuration",
+      "summary": "Validate limit and offset, use a stable sort with a tie-breaker, and compose filters. Use pydantic-settings for typed configuration and .env files locally; never commit secrets. Start DevConnect after completing TaskFlow pagination.",
+      "objectives": [
+        "Search",
+        "pagination and environment settings"
+      ],
+      "notes": [
+        "Validate limit and offset, use a stable sort with a tie-breaker, and compose filters. Use pydantic-settings for typed configuration and .env files locally; never commit secrets. Start DevConnect after completing TaskFlow pagination.",
+        "Starter reference (adapt to your project):\nfrom pydantic_settings import BaseSettings, SettingsConfigDict\nclass Settings(BaseSettings):\n    database_url: str\n    model_config = SettingsConfigDict(env_file='.env', extra='ignore')"
+      ],
+      "exercises": [
+        {
+          "title": "Filter by priority and completion",
+          "task": "Implement or demonstrate: Filter by priority and completion. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Search title case-insensitively",
+          "task": "Implement or demonstrate: Search title case-insensitively. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Restrict limit to 1–100",
+          "task": "Implement or demonstrate: Restrict limit to 1–100. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Add stable sort by created_at and id",
+          "task": "Implement or demonstrate: Add stable sort by created_at and id. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create a .env.example",
+          "task": "Implement or demonstrate: Create a .env.example. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "TaskFlow / DevConnect · Search: Finish TaskFlow search and scaffold DevConnect with users and posts.",
+      "criteria": [
+        "Query parameters combine correctly",
+        "startup fails clearly on missing settings",
+        "no secrets are tracked."
+      ],
+      "quiz": [
+        {
+          "question": "What should limit parameter include?",
+          "options": [
+            "Password hash",
+            "JWT secret",
+            "SQL table name",
+            "Minimum and maximum"
+          ],
+          "answer": 3,
+          "explanation": "Bounds prevent oversized queries."
+        },
+        {
+          "question": "What makes pagination ordering stable?",
+          "options": [
+            "Tie-breaker such as id",
+            "Random sorting",
+            "No order",
+            "Only client sorting"
+          ],
+          "answer": 0,
+          "explanation": "Unique tie-breakers keep ordering deterministic."
+        },
+        {
+          "question": "Where should local .env secrets be kept?",
+          "options": [
+            "In API response",
+            "Ignored from Git",
+            "Public repo",
+            "In HTML"
+          ],
+          "answer": 1,
+          "explanation": "Secrets must not be committed."
+        },
+        {
+          "question": "Where is BaseSettings in modern Pydantic?",
+          "options": [
+            "sqlalchemy.orm",
+            "pytest",
+            "pydantic-settings",
+            "uvicorn"
+          ],
+          "answer": 2,
+          "explanation": "Settings moved into a separate package."
+        },
+        {
+          "question": "What does ILIKE do in PostgreSQL?",
+          "options": [
+            "Numeric addition",
+            "Create a table",
+            "Encrypt content",
+            "Case-insensitive pattern match"
+          ],
+          "answer": 3,
+          "explanation": "ILIKE is PostgreSQL case-insensitive LIKE."
+        },
+        {
+          "question": "Which type is suited for completion filter?",
+          "options": [
+            "Optional bool",
+            "Database password",
+            "JWT secret",
+            "Binary upload"
+          ],
+          "answer": 0,
+          "explanation": "A boolean filter can be omitted or true/false."
+        },
+        {
+          "question": "How should multiple filters combine normally?",
+          "options": [
+            "Randomly select one",
+            "AND for all requested criteria",
+            "Delete rows",
+            "Ignore earlier filters"
+          ],
+          "answer": 1,
+          "explanation": "Conjunction narrows matching results."
+        },
+        {
+          "question": "Why validate config at startup?",
+          "options": [
+            "Skip database setup",
+            "Disable tests",
+            "Fail clearly if required settings missing",
+            "Expose credentials"
+          ],
+          "answer": 2,
+          "explanation": "Typed settings catch configuration errors early."
+        },
+        {
+          "question": "What does .env.example include?",
+          "options": [
+            "Real secrets",
+            "Database dumps",
+            "JWT token",
+            "Placeholders and required keys"
+          ],
+          "answer": 3,
+          "explanation": "Examples teach what to configure without disclosure."
+        },
+        {
+          "question": "What is a pagination edge case?",
+          "options": [
+            "Offset beyond last result",
+            "Valid email",
+            "Database name",
+            "Source code comments"
+          ],
+          "answer": 0,
+          "explanation": "An empty result should be handled predictably."
+        }
+      ],
+      "doc": "https://docs.pydantic.dev/latest/concepts/pydantic_settings/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 31112,
+      "end": 33680,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 11,
+      "title": "SQL joins & voting",
+      "summary": "A vote table can use (user_id, post_id) as its composite primary key. Use LEFT JOIN to retain posts with no votes; count the nullable joined ID. Group by post identity and use aggregate filters when appropriate.",
+      "objectives": [
+        "Many-to-many relations",
+        "aggregation and composite keys"
+      ],
+      "notes": [
+        "A vote table can use (user_id, post_id) as its composite primary key. Use LEFT JOIN to retain posts with no votes; count the nullable joined ID. Group by post identity and use aggregate filters when appropriate.",
+        "Starter reference (adapt to your project):\nSELECT p.id, COUNT(v.user_id) AS votes\nFROM posts p LEFT JOIN votes v ON p.id = v.post_id\nGROUP BY p.id;"
+      ],
+      "exercises": [
+        {
+          "title": "Design votes and comments",
+          "task": "Implement or demonstrate: Design votes and comments. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Prevent duplicate votes",
+          "task": "Implement or demonstrate: Prevent duplicate votes. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Implement add/remove vote",
+          "task": "Implement or demonstrate: Implement add/remove vote. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Return posts with zero votes",
+          "task": "Implement or demonstrate: Return posts with zero votes. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Write ten join and aggregate queries",
+          "task": "Implement or demonstrate: Write ten join and aggregate queries. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Social features: Create posts, comments and idempotent vote operations.",
+      "criteria": [
+        "Duplicate votes never increment the count twice",
+        "posts with no votes display zero."
+      ],
+      "quiz": [
+        {
+          "question": "How to prevent one user voting twice?",
+          "options": [
+            "Use text only",
+            "Store on client",
+            "Composite unique key on user and post",
+            "Count then trust without constraint"
+          ],
+          "answer": 2,
+          "explanation": "Database composite uniqueness handles races."
+        },
+        {
+          "question": "Which join retains posts with no votes?",
+          "options": [
+            "INNER JOIN",
+            "CROSS JOIN",
+            "No join",
+            "LEFT JOIN"
+          ],
+          "answer": 3,
+          "explanation": "Left join preserves rows from the left table."
+        },
+        {
+          "question": "What counts only matched votes?",
+          "options": [
+            "COUNT(v.user_id)",
+            "COUNT(*)",
+            "SUM(post.id)",
+            "MAX(post.title)"
+          ],
+          "answer": 0,
+          "explanation": "COUNT of a nullable joined column excludes NULL."
+        },
+        {
+          "question": "Which clause groups rows for aggregation?",
+          "options": [
+            "LIMIT",
+            "GROUP BY",
+            "ORDER BY",
+            "WHERE only"
+          ],
+          "answer": 1,
+          "explanation": "GROUP BY creates aggregate groups."
+        },
+        {
+          "question": "What does INNER JOIN return?",
+          "options": [
+            "All Cartesian pairs",
+            "Only null rows",
+            "Only matching rows",
+            "All left rows regardless"
+          ],
+          "answer": 2,
+          "explanation": "Inner joins require matching join conditions."
+        },
+        {
+          "question": "What is the relationship between user and liked posts?",
+          "options": [
+            "One-to-one only",
+            "No relation",
+            "Mandatory one-to-many both ways",
+            "Many-to-many"
+          ],
+          "answer": 3,
+          "explanation": "A linking table associates many users and posts."
+        },
+        {
+          "question": "What should an idempotent unlike do if absent?",
+          "options": [
+            "Leave state unchanged",
+            "Add a vote",
+            "Delete the user",
+            "Duplicate votes"
+          ],
+          "answer": 0,
+          "explanation": "Repeating removal should not change final state."
+        },
+        {
+          "question": "Which clause filters aggregate values?",
+          "options": [
+            "DELETE",
+            "HAVING",
+            "VALUES",
+            "CREATE"
+          ],
+          "answer": 1,
+          "explanation": "HAVING filters grouped aggregates."
+        },
+        {
+          "question": "Why use foreign keys in votes?",
+          "options": [
+            "Generate CSS",
+            "Remove uniqueness",
+            "Ensure users and posts exist",
+            "Increase JWT validity"
+          ],
+          "answer": 2,
+          "explanation": "References prevent orphan vote records."
+        },
+        {
+          "question": "What should post with zero votes return?",
+          "options": [
+            "No post",
+            "Count 1",
+            "500",
+            "Count 0"
+          ],
+          "answer": 3,
+          "explanation": "Correct left join count preserves the row with 0."
+        }
+      ],
+      "doc": "https://docs.sqlalchemy.org/en/20/tutorial/data_select.html",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 33680,
+      "end": 37818,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 12,
+      "title": "Alembic & CORS",
+      "summary": "Use Alembic revisions as the schema source of truth. Review autogenerated migrations; test upgrades and downgrades on disposable databases. Set explicit CORS origins for browser clients; CORS is not authentication.",
+      "objectives": [
+        "Schema versioning",
+        "revisions and browser origins"
+      ],
+      "notes": [
+        "Use Alembic revisions as the schema source of truth. Review autogenerated migrations; test upgrades and downgrades on disposable databases. Set explicit CORS origins for browser clients; CORS is not authentication.",
+        "Starter reference (adapt to your project):\nalembic init alembic\n# Set target_metadata in env.py and configure DB URL\nalembic revision --autogenerate -m 'initial schema'\nalembic upgrade head"
+      ],
+      "exercises": [
+        {
+          "title": "Initialize Alembic",
+          "task": "Implement or demonstrate: Initialize Alembic. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Autogenerate and review a revision",
+          "task": "Implement or demonstrate: Autogenerate and review a revision. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Add a nullable column then backfill",
+          "task": "Implement or demonstrate: Add a nullable column then backfill. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test downgrade locally",
+          "task": "Implement or demonstrate: Test downgrade locally. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Configure a specific Flutter web origin",
+          "task": "Implement or demonstrate: Configure a specific Flutter web origin. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Migrations: Manage schemas via migrations rather than startup create_all.",
+      "criteria": [
+        "An empty DB upgrades to head",
+        "rollback is tested on disposable data",
+        "CORS permits only intended origins."
+      ],
+      "quiz": [
+        {
+          "question": "What does alembic upgrade head do?",
+          "options": [
+            "Create JWT",
+            "Apply pending revisions",
+            "Delete all migrations",
+            "Run Uvicorn"
+          ],
+          "answer": 1,
+          "explanation": "Head identifies the latest migration revision."
+        },
+        {
+          "question": "What should happen after autogeneration?",
+          "options": [
+            "Delete history",
+            "Disable constraints",
+            "Review migration carefully",
+            "Deploy without reading"
+          ],
+          "answer": 2,
+          "explanation": "Autogenerate cannot infer every intent."
+        },
+        {
+          "question": "What is a downgrade?",
+          "options": [
+            "Revoke all tokens",
+            "Remove all routers",
+            "Change frontend theme",
+            "Reverse a migration when supported"
+          ],
+          "answer": 3,
+          "explanation": "Downgrade implements reverse schema operations."
+        },
+        {
+          "question": "Where do Alembic revisions live?",
+          "options": [
+            "Version-controlled migration files",
+            "Only browser storage",
+            "Only JWT",
+            "Only .env"
+          ],
+          "answer": 0,
+          "explanation": "Migration history is tracked in source."
+        },
+        {
+          "question": "What is target_metadata for?",
+          "options": [
+            "Docker service hostname",
+            "ORM metadata used in comparison",
+            "API title",
+            "Signing key"
+          ],
+          "answer": 1,
+          "explanation": "It allows Alembic to compare tables and models."
+        },
+        {
+          "question": "What is CORS about?",
+          "options": [
+            "Password hashing",
+            "Container storage",
+            "Browser cross-origin request policy",
+            "DB ownership"
+          ],
+          "answer": 2,
+          "explanation": "CORS governs browser access across origins."
+        },
+        {
+          "question": "Does CORS replace authentication?",
+          "options": [
+            "Yes always",
+            "Only for GET",
+            "Only for POST",
+            "No"
+          ],
+          "answer": 3,
+          "explanation": "Non-browser clients need separate authorization."
+        },
+        {
+          "question": "What is an origin composed of?",
+          "options": [
+            "Scheme, host, port",
+            "Only API path",
+            "Only password",
+            "Only cookie name"
+          ],
+          "answer": 0,
+          "explanation": "Origins use protocol, host, and port."
+        },
+        {
+          "question": "What is a safe backfill strategy?",
+          "options": [
+            "Disable migrations",
+            "Add field, backfill, then enforce required",
+            "Make non-null immediately without data",
+            "Delete all existing rows"
+          ],
+          "answer": 1,
+          "explanation": "Phased changes preserve existing data."
+        },
+        {
+          "question": "Where should destructive migration rollback be tested?",
+          "options": [
+            "User device cookies",
+            "Source branch name",
+            "Disposable database",
+            "Production first"
+          ],
+          "answer": 2,
+          "explanation": "Isolated testing avoids data loss."
+        }
+      ],
+      "doc": "https://alembic.sqlalchemy.org/en/latest/tutorial.html",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 37818,
+      "end": 41018,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 13,
+      "title": "Git & deployment preparation",
+      "summary": "The video's historical Heroku setup is reference material; its old free-tier flow should not be assumed available. Use a local production-like container or a provider only after checking pricing. Keep secrets out of Git; document migration and startup steps.",
+      "objectives": [
+        "Git",
+        "environment variables and production readiness"
+      ],
+      "notes": [
+        "The video's historical Heroku setup is reference material; its old free-tier flow should not be assumed available. Use a local production-like container or a provider only after checking pricing. Keep secrets out of Git; document migration and startup steps.",
+        "Starter reference (adapt to your project):\ngit init\ngit add .\ngit commit -m 'Prepare deployment'\n# Run locally without reload\nuvicorn app.main:app --host 0.0.0.0 --port 8000"
+      ],
+      "exercises": [
+        {
+          "title": "Create repository and .gitignore",
+          "task": "Implement or demonstrate: Create repository and .gitignore. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Pin and document dependencies",
+          "task": "Implement or demonstrate: Pin and document dependencies. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Add /health and /ready",
+          "task": "Implement or demonstrate: Add /health and /ready. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Document production secrets",
+          "task": "Implement or demonstrate: Document production secrets. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Rehearse deployment from a fresh clone",
+          "task": "Implement or demonstrate: Rehearse deployment from a fresh clone. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Release preparation: Write a repeatable deployment README.",
+      "criteria": [
+        "No secrets committed",
+        "production app starts without reload",
+        "readiness checks database connectivity without exposing credentials."
+      ],
+      "quiz": [
+        {
+          "question": "Where should production secrets reside?",
+          "options": [
+            "Secret environment settings",
+            "Public Git",
+            "Frontend code",
+            "README examples"
+          ],
+          "answer": 0,
+          "explanation": "Secrets belong outside source control."
+        },
+        {
+          "question": "Should production use reload?",
+          "options": [
+            "Only with PostgreSQL",
+            "No",
+            "Yes always",
+            "Only in CI"
+          ],
+          "answer": 1,
+          "explanation": "Reload is a development tool."
+        },
+        {
+          "question": "What is a health endpoint for?",
+          "options": [
+            "Register a user",
+            "Store JWT secret",
+            "Basic service liveness",
+            "Dump private environment"
+          ],
+          "answer": 2,
+          "explanation": "Liveness reports process availability."
+        },
+        {
+          "question": "What is readiness meant to check?",
+          "options": [
+            "Only site color",
+            "All user passwords",
+            "Git author",
+            "Whether dependencies allow serving requests"
+          ],
+          "answer": 3,
+          "explanation": "Readiness can check DB availability."
+        },
+        {
+          "question": "Which file excludes local secrets from Git?",
+          "options": [
+            ".gitignore",
+            "Dockerfile",
+            "package.json",
+            "README.md"
+          ],
+          "answer": 0,
+          "explanation": "Ignored files are not newly tracked."
+        },
+        {
+          "question": "Why pin dependencies?",
+          "options": [
+            "Disable security",
+            "Repeatable installs",
+            "Automatic password hashing",
+            "Remove API docs"
+          ],
+          "answer": 1,
+          "explanation": "Deterministic versions help reproducibility."
+        },
+        {
+          "question": "What is a fresh clone test?",
+          "options": [
+            "Delete backups",
+            "Copy credentials publicly",
+            "Follow setup in a new checkout",
+            "Only run existing server"
+          ],
+          "answer": 2,
+          "explanation": "This validates setup documentation."
+        },
+        {
+          "question": "How to approach historical hosting tutorial?",
+          "options": [
+            "Assume free forever",
+            "Publish secrets",
+            "Skip all deployment",
+            "Verify current plans and instructions"
+          ],
+          "answer": 3,
+          "explanation": "Providers change their pricing and workflows."
+        },
+        {
+          "question": "When should DB migrations run?",
+          "options": [
+            "As an explicit deployment step",
+            "Every public request",
+            "Inside login",
+            "Never"
+          ],
+          "answer": 0,
+          "explanation": "Controlled migration execution is safer."
+        },
+        {
+          "question": "Which file documents prerequisites?",
+          "options": [
+            "Binary cache",
+            "README",
+            "Private JWT",
+            "Database password"
+          ],
+          "answer": 1,
+          "explanation": "README makes deployment repeatable."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/deployment/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 41018,
+      "end": 43504,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 14,
+      "title": "Linux deployment & review",
+      "summary": "Use a non-root service account and a supervisor in a Linux VM. A reverse proxy forwards requests and can terminate TLS. Restrict network access to the necessary ports; never expose PostgreSQL publicly for this exercise.",
+      "objectives": [
+        "Linux",
+        "reverse proxies",
+        "HTTPS and process supervision"
+      ],
+      "notes": [
+        "Use a non-root service account and a supervisor in a Linux VM. A reverse proxy forwards requests and can terminate TLS. Restrict network access to the necessary ports; never expose PostgreSQL publicly for this exercise.",
+        "Starter reference (adapt to your project):\n# Example local reverse proxy location\nlocation / {\n  proxy_pass http://127.0.0.1:8000;\n  proxy_set_header Host $host;\n  proxy_set_header X-Forwarded-Proto $scheme;\n}"
+      ],
+      "exercises": [
+        {
+          "title": "Practice on a local Linux VM or container",
+          "task": "Implement or demonstrate: Practice on a local Linux VM or container. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create a non-root account",
+          "task": "Implement or demonstrate: Create a non-root account. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Configure Nginx proxy",
+          "task": "Implement or demonstrate: Configure Nginx proxy. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test a service restart",
+          "task": "Implement or demonstrate: Test a service restart. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Document TLS and firewall requirements",
+          "task": "Implement or demonstrate: Document TLS and firewall requirements. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Week 2 release: Run the service behind a local reverse proxy.",
+      "criteria": [
+        "Direct app port remains private",
+        "proxy health check works",
+        "service restarts after failure",
+        "TLS plan is documented."
+      ],
+      "quiz": [
+        {
+          "question": "What is a reverse proxy used for?",
+          "options": [
+            "Store ORM models",
+            "Hash passwords",
+            "Build migrations",
+            "Forward public requests to app"
+          ],
+          "answer": 3,
+          "explanation": "It relays requests and can terminate TLS."
+        },
+        {
+          "question": "What usually terminates HTTPS?",
+          "options": [
+            "Reverse proxy or load balancer",
+            "Pydantic",
+            "Pytest",
+            "Psycopg"
+          ],
+          "answer": 0,
+          "explanation": "TLS termination decrypts HTTPS at trusted infrastructure."
+        },
+        {
+          "question": "Why use a non-root service user?",
+          "options": [
+            "Avoid logging",
+            "Limit privileges",
+            "Expose DB publicly",
+            "Disable authentication"
+          ],
+          "answer": 1,
+          "explanation": "Least privilege reduces damage."
+        },
+        {
+          "question": "What supervises a Linux service?",
+          "options": [
+            "SQL query",
+            "Browser local storage",
+            "systemd or other process supervisor",
+            "Pydantic schema"
+          ],
+          "answer": 2,
+          "explanation": "A supervisor restarts services as configured."
+        },
+        {
+          "question": "Which DB network access is suitable for local proxy lab?",
+          "options": [
+            "Public without auth",
+            "Expose all ports",
+            "No password",
+            "Private/internal only"
+          ],
+          "answer": 3,
+          "explanation": "Restrict DB access to intended clients."
+        },
+        {
+          "question": "What does proxy_pass configure?",
+          "options": [
+            "Upstream application address",
+            "JWT key",
+            "Database table",
+            "Dockerfile base image"
+          ],
+          "answer": 0,
+          "explanation": "Nginx forwards requests there."
+        },
+        {
+          "question": "What does a firewall do?",
+          "options": [
+            "Generate tokens",
+            "Restrict network traffic",
+            "Convert JSON",
+            "Run unit tests"
+          ],
+          "answer": 1,
+          "explanation": "It controls permitted connections."
+        },
+        {
+          "question": "What should a deployment verify after restart?",
+          "options": [
+            "All secrets in logs",
+            "No migrations needed",
+            "App is healthy again",
+            "Only original screenshot"
+          ],
+          "answer": 2,
+          "explanation": "Restart testing confirms service resilience."
+        },
+        {
+          "question": "What is a TLS certificate for?",
+          "options": [
+            "Encode SQL IDs",
+            "Create table",
+            "Hash local Python files",
+            "Authenticate service and enable encrypted transport"
+          ],
+          "answer": 3,
+          "explanation": "TLS certificates support trust and secure transport."
+        },
+        {
+          "question": "How can one practice Linux deployment free?",
+          "options": [
+            "Local VM or container",
+            "Mandatory paid VPS",
+            "Publicly expose laptop DB",
+            "Purchase domain first"
+          ],
+          "answer": 0,
+          "explanation": "Local labs can reproduce core concepts."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/deployment/https/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 43504,
+      "end": 48369,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 15,
+      "title": "Docker & Compose",
+      "summary": "Use a small Python base image, copy dependencies before app code and run as non-root. Compose connects API and database services by service name. Named volumes persist PostgreSQL data. Health checks support readiness but do not replace retries.",
+      "objectives": [
+        "Images",
+        "containers",
+        "networking and persistence"
+      ],
+      "notes": [
+        "Use a small Python base image, copy dependencies before app code and run as non-root. Compose connects API and database services by service name. Named volumes persist PostgreSQL data. Health checks support readiness but do not replace retries.",
+        "Starter reference (adapt to your project):\nFROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\",\"app.main:app\",\"--host\",\"0.0.0.0\",\"--port\",\"8000\"]"
+      ],
+      "exercises": [
+        {
+          "title": "Write Dockerfile and .dockerignore",
+          "task": "Implement or demonstrate: Write Dockerfile and .dockerignore. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create api and db Compose services",
+          "task": "Implement or demonstrate: Create api and db Compose services. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Add named database volume",
+          "task": "Implement or demonstrate: Add named database volume. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Configure health checks",
+          "task": "Implement or demonstrate: Configure health checks. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test rebuild and restart",
+          "task": "Implement or demonstrate: Test rebuild and restart. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Containerization: Run app and DB with docker compose up --build.",
+      "criteria": [
+        "API connects via service hostname",
+        "volume survives container recreation",
+        "secrets are not baked into images."
+      ],
+      "quiz": [
+        {
+          "question": "What does a Docker image contain?",
+          "options": [
+            "Only a DB record",
+            "Only browser state",
+            "Packaged application and runtime",
+            "Only container logs"
+          ],
+          "answer": 2,
+          "explanation": "Images are templates for containers."
+        },
+        {
+          "question": "What is a container?",
+          "options": [
+            "A Git commit",
+            "An SQL schema",
+            "A JWT claim",
+            "Running isolated instance of an image"
+          ],
+          "answer": 3,
+          "explanation": "Containers run from images."
+        },
+        {
+          "question": "Why copy dependencies first in Dockerfile?",
+          "options": [
+            "Reuse cached layers",
+            "Expose passwords",
+            "Disable builds",
+            "Remove app code"
+          ],
+          "answer": 0,
+          "explanation": "Dependency layer only changes when dependencies change."
+        },
+        {
+          "question": "How does Compose API reach DB?",
+          "options": [
+            "Browser URL fragment",
+            "Service hostname on network",
+            "Always localhost",
+            "External random IP"
+          ],
+          "answer": 1,
+          "explanation": "Containers can resolve service names."
+        },
+        {
+          "question": "What persists DB data across container recreation?",
+          "options": [
+            "Image label",
+            "Environment name",
+            "Named volume",
+            "Container RAM"
+          ],
+          "answer": 2,
+          "explanation": "Volumes live beyond individual containers."
+        },
+        {
+          "question": "What does .dockerignore exclude?",
+          "options": [
+            "All runtime uploads automatically",
+            "Public routes",
+            "API status codes",
+            "Unneeded build-context files"
+          ],
+          "answer": 3,
+          "explanation": "It prevents copying irrelevant files or secrets."
+        },
+        {
+          "question": "Should secrets be baked into image?",
+          "options": [
+            "No",
+            "Yes always",
+            "Only if passwords",
+            "Only if copied late"
+          ],
+          "answer": 0,
+          "explanation": "Images may be widely distributed."
+        },
+        {
+          "question": "What does a healthcheck report?",
+          "options": [
+            "Git branch",
+            "Service health",
+            "ORM schema names",
+            "Email data"
+          ],
+          "answer": 1,
+          "explanation": "Health checks report whether criteria succeed."
+        },
+        {
+          "question": "Why use non-root containers?",
+          "options": [
+            "Disable volumes",
+            "Skip networking",
+            "Reduce privilege",
+            "Make database public"
+          ],
+          "answer": 2,
+          "explanation": "Non-root reduces permissions."
+        },
+        {
+          "question": "Which modern command launches Compose?",
+          "options": [
+            "docker install up",
+            "docker run compose-file",
+            "docker ps up",
+            "docker compose up"
+          ],
+          "answer": 3,
+          "explanation": "Compose is integrated into modern Docker CLI."
+        }
+      ],
+      "doc": "https://docs.docker.com/compose/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 48369,
+      "end": 51291,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 16,
+      "title": "Pytest unit testing",
+      "summary": "Test one behavior per test. Use fixtures for setup and teardown, parametrize boundary cases and pytest.raises for exceptions. Isolate pure business logic from external dependencies to keep unit tests fast.",
+      "objectives": [
+        "Assertions",
+        "fixtures",
+        "parametrization and exceptions"
+      ],
+      "notes": [
+        "Test one behavior per test. Use fixtures for setup and teardown, parametrize boundary cases and pytest.raises for exceptions. Isolate pure business logic from external dependencies to keep unit tests fast.",
+        "Starter reference (adapt to your project):\nimport pytest\n@pytest.mark.parametrize('priority', [1, 3, 5])\ndef test_valid_priority(priority):\n    assert 1 <= priority <= 5"
+      ],
+      "exercises": [
+        {
+          "title": "Write 15 business logic tests",
+          "task": "Implement or demonstrate: Write 15 business logic tests. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Parametrize invalid priorities",
+          "task": "Implement or demonstrate: Parametrize invalid priorities. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test password hashing behavior",
+          "task": "Implement or demonstrate: Test password hashing behavior. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test exceptions with pytest.raises",
+          "task": "Implement or demonstrate: Test exceptions with pytest.raises. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Build reusable fixtures",
+          "task": "Implement or demonstrate: Build reusable fixtures. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Unit tests: Add tests/unit and execute pytest.",
+      "criteria": [
+        "Tests work offline without production credentials",
+        "boundary errors are covered",
+        "tests are independent."
+      ],
+      "quiz": [
+        {
+          "question": "Which naming is commonly collected by pytest?",
+          "options": [
+            "*.sql only",
+            "test_*.py",
+            "*.html",
+            "app.env"
+          ],
+          "answer": 1,
+          "explanation": "Pytest collects standard test names."
+        },
+        {
+          "question": "What does assert test?",
+          "options": [
+            "An email format itself",
+            "Source author",
+            "An expected condition",
+            "A DB schema version"
+          ],
+          "answer": 2,
+          "explanation": "False assertions fail a test."
+        },
+        {
+          "question": "What does a fixture provide?",
+          "options": [
+            "JWT token always",
+            "Only logging",
+            "A Docker image",
+            "Reusable setup/teardown"
+          ],
+          "answer": 3,
+          "explanation": "Fixtures manage test dependencies."
+        },
+        {
+          "question": "What does parametrize do?",
+          "options": [
+            "Runs a test for multiple inputs",
+            "Skips all tests",
+            "Creates migrations",
+            "Hashes credentials"
+          ],
+          "answer": 0,
+          "explanation": "Parametrization covers inputs compactly."
+        },
+        {
+          "question": "How to assert an exception?",
+          "options": [
+            "except all",
+            "pytest.raises",
+            "try and ignore",
+            "assert True"
+          ],
+          "answer": 1,
+          "explanation": "pytest.raises checks expected failures."
+        },
+        {
+          "question": "What should a unit test avoid when possible?",
+          "options": [
+            "Pure functions",
+            "Boundary cases",
+            "External network/DB dependencies",
+            "Assertions"
+          ],
+          "answer": 2,
+          "explanation": "Isolation keeps tests reliable and fast."
+        },
+        {
+          "question": "What is a boundary case for priority 1–5?",
+          "options": [
+            "Only 3",
+            "Only data file name",
+            "Docker ID",
+            "0 or 6"
+          ],
+          "answer": 3,
+          "explanation": "Just outside bounds tests validation."
+        },
+        {
+          "question": "Why test invalid inputs?",
+          "options": [
+            "Ensure failures are handled correctly",
+            "Increase title length",
+            "Skip happy paths",
+            "Hide failures"
+          ],
+          "answer": 0,
+          "explanation": "Negative cases reveal defects."
+        },
+        {
+          "question": "What does pytest -v provide?",
+          "options": [
+            "Database vacuum",
+            "Verbose test output",
+            "Password verification",
+            "Migration version"
+          ],
+          "answer": 1,
+          "explanation": "Verbose output shows test names."
+        },
+        {
+          "question": "What makes a good assertion?",
+          "options": [
+            "Only prints value",
+            "Compares unrelated constants",
+            "Checks meaningful expected behavior",
+            "Always true"
+          ],
+          "answer": 2,
+          "explanation": "Assertions should detect behavior regressions."
+        }
+      ],
+      "doc": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 51291,
+      "end": 54367,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 17,
+      "title": "API integration testing",
+      "summary": "Use FastAPI TestClient to exercise request and response behavior. Override the DB dependency with an isolated test session; reset data between tests. Never point tests that delete records at a production database.",
+      "objectives": [
+        "TestClient",
+        "isolated test DB and dependency overrides"
+      ],
+      "notes": [
+        "Use FastAPI TestClient to exercise request and response behavior. Override the DB dependency with an isolated test session; reset data between tests. Never point tests that delete records at a production database.",
+        "Starter reference (adapt to your project):\nfrom fastapi.testclient import TestClient\nwith TestClient(app) as client:\n    response = client.get('/health')\n    assert response.status_code == 200"
+      ],
+      "exercises": [
+        {
+          "title": "Create disposable test database",
+          "task": "Implement or demonstrate: Create disposable test database. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Override session dependency",
+          "task": "Implement or demonstrate: Override session dependency. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test registration and duplicate email",
+          "task": "Implement or demonstrate: Test registration and duplicate email. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test login and token claims",
+          "task": "Implement or demonstrate: Test login and token claims. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Assert CRUD response schemas",
+          "task": "Implement or demonstrate: Assert CRUD response schemas. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Integration suite: Add tests/integration with safe test DB configuration.",
+      "criteria": [
+        "Test writes never touch development or production DB",
+        "fixture cleanup restores isolation."
+      ],
+      "quiz": [
+        {
+          "question": "Which client runs FastAPI HTTP tests?",
+          "options": [
+            "TestClient",
+            "WhisperModel",
+            "BaseSettings",
+            "Alembic"
+          ],
+          "answer": 0,
+          "explanation": "TestClient exercises application requests."
+        },
+        {
+          "question": "Where should integration writes occur?",
+          "options": [
+            "Any DB without checking",
+            "Disposable test DB",
+            "Production DB",
+            "Public shared DB"
+          ],
+          "answer": 1,
+          "explanation": "Test isolation prevents data damage."
+        },
+        {
+          "question": "What do dependency overrides enable?",
+          "options": [
+            "Publish credentials",
+            "Skip assertions",
+            "Replace live dependencies in tests",
+            "Remove all validation"
+          ],
+          "answer": 2,
+          "explanation": "Overrides inject controlled implementations."
+        },
+        {
+          "question": "What should be cleaned between tests?",
+          "options": [
+            "Production data",
+            "All source files",
+            "Tracked migrations",
+            "Test state"
+          ],
+          "answer": 3,
+          "explanation": "State isolation prevents order dependencies."
+        },
+        {
+          "question": "Why check HTTP status and response body?",
+          "options": [
+            "Validate contract",
+            "Only measure runtime",
+            "Change DB credentials",
+            "Avoid fixtures"
+          ],
+          "answer": 0,
+          "explanation": "Both status and schema matter."
+        },
+        {
+          "question": "What does a fixture scope decide?",
+          "options": [
+            "CORS origins",
+            "How frequently a fixture is initialized",
+            "API host",
+            "JWT signing algorithm"
+          ],
+          "answer": 1,
+          "explanation": "Scope determines fixture lifetime."
+        },
+        {
+          "question": "Which test is essential for duplicate emails?",
+          "options": [
+            "Only UI screenshot",
+            "Skip database uniqueness",
+            "Second creation returns conflict",
+            "Only first login"
+          ],
+          "answer": 2,
+          "explanation": "Conflict behavior must be validated."
+        },
+        {
+          "question": "How to test missing auth?",
+          "options": [
+            "Use valid admin token",
+            "Disable auth globally",
+            "Call public route",
+            "Call protected route without token"
+          ],
+          "answer": 3,
+          "explanation": "Protected API should reject it."
+        },
+        {
+          "question": "What should test configuration guard?",
+          "options": [
+            "Never use production DB URL",
+            "Public token secret",
+            "Client browser color",
+            "Git branch name only"
+          ],
+          "answer": 0,
+          "explanation": "A destructive suite needs a safe DB."
+        },
+        {
+          "question": "Why reset dependency overrides after testing?",
+          "options": [
+            "Hide assertions",
+            "Avoid leaking overrides to other tests",
+            "Create more tokens",
+            "Run SQL migration"
+          ],
+          "answer": 1,
+          "explanation": "Cleanup prevents cross-test interference."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/tutorial/testing/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 54367,
+      "end": 58929,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 18,
+      "title": "Advanced testing & coverage",
+      "summary": "Test missing, invalid and expired tokens, cross-user access, duplicate votes, and bad input. Coverage shows executed lines, not correctness. Use coverage to discover gaps and add meaningful assertions.",
+      "objectives": [
+        "Negative scenarios",
+        "authorization and regression"
+      ],
+      "notes": [
+        "Test missing, invalid and expired tokens, cross-user access, duplicate votes, and bad input. Coverage shows executed lines, not correctness. Use coverage to discover gaps and add meaningful assertions.",
+        "Starter reference (adapt to your project):\npip install pytest-cov\npytest --cov=app --cov-report=term-missing"
+      ],
+      "exercises": [
+        {
+          "title": "Test unauthorized operations",
+          "task": "Implement or demonstrate: Test unauthorized operations. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test cross-user mutation",
+          "task": "Implement or demonstrate: Test cross-user mutation. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test duplicate votes",
+          "task": "Implement or demonstrate: Test duplicate votes. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Test pagination bounds",
+          "task": "Implement or demonstrate: Test pagination bounds. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Use coverage to identify untested branches",
+          "task": "Implement or demonstrate: Use coverage to identify untested branches. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Regression tests: Target 80% or higher meaningful coverage.",
+      "criteria": [
+        "Critical auth paths pass",
+        "invalid data cannot create partial records",
+        "tests run repeatably."
+      ],
+      "quiz": [
+        {
+          "question": "What does line coverage measure?",
+          "options": [
+            "Correctness guarantee",
+            "Number of users",
+            "Code quality score alone",
+            "Executed source lines"
+          ],
+          "answer": 3,
+          "explanation": "Coverage reports execution, not correctness."
+        },
+        {
+          "question": "Which is critical negative auth case?",
+          "options": [
+            "Expired token",
+            "Valid health response",
+            "HTML title",
+            "Git tag"
+          ],
+          "answer": 0,
+          "explanation": "Expired tokens must not grant access."
+        },
+        {
+          "question": "What is regression testing?",
+          "options": [
+            "Replace all assertions",
+            "Verify fixed behavior stays fixed",
+            "Only test new code manually",
+            "Delete existing tests"
+          ],
+          "answer": 1,
+          "explanation": "Regression tests detect reintroduced bugs."
+        },
+        {
+          "question": "What should cross-user update test assert?",
+          "options": [
+            "DB secret is logged",
+            "Only request is sent",
+            "Other user's data cannot be changed",
+            "User can update everyone"
+          ],
+          "answer": 2,
+          "explanation": "Check denial and unchanged state."
+        },
+        {
+          "question": "What should duplicate vote test verify?",
+          "options": [
+            "Count always 2",
+            "Posts removed",
+            "Token regenerated",
+            "Count not incremented twice"
+          ],
+          "answer": 3,
+          "explanation": "Uniqueness must hold under repeated requests."
+        },
+        {
+          "question": "What does cov-report=term-missing display?",
+          "options": [
+            "Missing coverage lines",
+            "Git remote URLs",
+            "Docker volumes",
+            "JWT claims"
+          ],
+          "answer": 0,
+          "explanation": "It helps identify untested code."
+        },
+        {
+          "question": "What should invalid pagination input return?",
+          "options": [
+            "Secret settings",
+            "Validation error",
+            "Unlimited data",
+            "500 always"
+          ],
+          "answer": 1,
+          "explanation": "Invalid bounds should be rejected."
+        },
+        {
+          "question": "What are flaky tests?",
+          "options": [
+            "Always failing tests",
+            "Tests using fixtures",
+            "Tests that pass/fail nondeterministically",
+            "Tests with valid assertions"
+          ],
+          "answer": 2,
+          "explanation": "Flakiness often signals isolation or timing issues."
+        },
+        {
+          "question": "What should an unauthorized request not do?",
+          "options": [
+            "Return an error",
+            "Be tested",
+            "Check identity",
+            "Mutate any protected data"
+          ],
+          "answer": 3,
+          "explanation": "A denied operation must leave state unchanged."
+        },
+        {
+          "question": "What is a meaningful coverage target?",
+          "options": [
+            "Cover critical paths with assertions",
+            "Only aim for 100% without checks",
+            "Skip negative cases",
+            "Count comments"
+          ],
+          "answer": 0,
+          "explanation": "Behavior matters more than percentage."
+        }
+      ],
+      "doc": "https://coverage.readthedocs.io/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 58929,
+      "end": 63255,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 19,
+      "title": "CI/CD with GitHub Actions",
+      "summary": "A workflow reacts to pull requests or pushes. Use a PostgreSQL service for integration tests, install deterministic dependencies, execute checks before image builds, and deploy only on approved branches after success. Do not expose secrets in untrusted PR jobs.",
+      "objectives": [
+        "Workflows",
+        "jobs",
+        "secrets and build gates"
+      ],
+      "notes": [
+        "A workflow reacts to pull requests or pushes. Use a PostgreSQL service for integration tests, install deterministic dependencies, execute checks before image builds, and deploy only on approved branches after success. Do not expose secrets in untrusted PR jobs.",
+        "Starter reference (adapt to your project):\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.13'\n      - run: pip install -r requirements.txt\n      - run: pytest"
+      ],
+      "exercises": [
+        {
+          "title": "Create CI workflow",
+          "task": "Implement or demonstrate: Create CI workflow. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Configure test PostgreSQL service",
+          "task": "Implement or demonstrate: Configure test PostgreSQL service. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Add lint and test gates",
+          "task": "Implement or demonstrate: Add lint and test gates. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Build Docker image after tests",
+          "task": "Implement or demonstrate: Build Docker image after tests. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Demonstrate intentionally failing build",
+          "task": "Implement or demonstrate: Demonstrate intentionally failing build. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "DevConnect · Production-ready portfolio: Publish repository with passing CI, docs and container setup.",
+      "criteria": [
+        "Pipeline blocks build on failure",
+        "test DB is disposable",
+        "secrets are not logged."
+      ],
+      "quiz": [
+        {
+          "question": "What triggers a GitHub Actions workflow?",
+          "options": [
+            "A Python variable",
+            "SQL UPDATE",
+            "Configured event such as push",
+            "Only opening Swagger"
+          ],
+          "answer": 2,
+          "explanation": "Workflows respond to defined triggers."
+        },
+        {
+          "question": "What does a job runner do?",
+          "options": [
+            "Stores JWT claims",
+            "Rewrites API automatically",
+            "Creates user passwords",
+            "Executes workflow steps"
+          ],
+          "answer": 3,
+          "explanation": "A runner provides the job environment."
+        },
+        {
+          "question": "How should CI connect to a test DB?",
+          "options": [
+            "Dedicated service/container",
+            "Production password from logs",
+            "Developer laptop DB",
+            "Untrusted public DB"
+          ],
+          "answer": 0,
+          "explanation": "Use isolated ephemeral databases."
+        },
+        {
+          "question": "What should happen when tests fail?",
+          "options": [
+            "Ignore status",
+            "Block downstream release",
+            "Deploy anyway",
+            "Delete tests"
+          ],
+          "answer": 1,
+          "explanation": "A build gate protects production."
+        },
+        {
+          "question": "Where should workflow credentials live?",
+          "options": [
+            "Public README",
+            "Issue comments",
+            "GitHub Actions secrets or appropriate secret store",
+            "Plain YAML"
+          ],
+          "answer": 2,
+          "explanation": "Secrets should not be committed."
+        },
+        {
+          "question": "Why pin dependencies in CI?",
+          "options": [
+            "Disable validation",
+            "Reveal credentials",
+            "Increase API response size",
+            "Reproducible build"
+          ],
+          "answer": 3,
+          "explanation": "Controlled versions make outcomes predictable."
+        },
+        {
+          "question": "What should untrusted PR workflows avoid?",
+          "options": [
+            "Exposing deployment credentials",
+            "Running safe tests",
+            "Linting",
+            "Syntax checks"
+          ],
+          "answer": 0,
+          "explanation": "Secrets should be protected against untrusted code."
+        },
+        {
+          "question": "What can a Docker build step verify?",
+          "options": [
+            "All data is public",
+            "Image can be constructed successfully",
+            "All auth is correct automatically",
+            "All migrations are reversible"
+          ],
+          "answer": 1,
+          "explanation": "Image construction is one release gate."
+        },
+        {
+          "question": "Which file path commonly holds workflows?",
+          "options": [
+            "venv/bin/",
+            "alembic/cache/",
+            ".github/workflows/",
+            "static/images/"
+          ],
+          "answer": 2,
+          "explanation": "GitHub Actions discovers workflow YAML here."
+        },
+        {
+          "question": "Why separate test and deploy jobs?",
+          "options": [
+            "Remove authentication",
+            "Expose DB",
+            "Avoid running tests",
+            "Enforce gates and scoped privileges"
+          ],
+          "answer": 3,
+          "explanation": "Separation supports controlled deployments."
+        }
+      ],
+      "doc": "https://docs.github.com/en/actions",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 63255,
+      "end": null,
+      "youtube": "0sOvCWFmrtA",
+      "extra": false
+    },
+    {
+      "id": 20,
+      "title": "AI model-serving capstone",
+      "summary": "This is an extra lab, not a section of the original video. Split training and evaluation data; use a preprocessing pipeline and synthetic inputs. Load only trusted model artifacts. Use a regression model for a fictional salary demo, not for real hiring or compensation decisions.",
+      "objectives": [
+        "Scikit-learn",
+        "inference endpoint and validation"
+      ],
+      "notes": [
+        "This is an extra lab, not a section of the original video. Split training and evaluation data; use a preprocessing pipeline and synthetic inputs. Load only trusted model artifacts. Use a regression model for a fictional salary demo, not for real hiring or compensation decisions.",
+        "Starter reference (adapt to your project):\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nmodel = make_pipeline(StandardScaler(), Ridge())\nmodel.fit(X_train, y_train)"
+      ],
+      "exercises": [
+        {
+          "title": "Generate synthetic data",
+          "task": "Implement or demonstrate: Generate synthetic data. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Split train/test data",
+          "task": "Implement or demonstrate: Split train/test data. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Train and evaluate a regression baseline",
+          "task": "Implement or demonstrate: Train and evaluate a regression baseline. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Create validated /predict",
+          "task": "Implement or demonstrate: Create validated /predict. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Return model version and metrics",
+          "task": "Implement or demonstrate: Return model version and metrics. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "PredictAI · Inference service: Expose POST /predict, GET /model/info and GET /health.",
+      "criteria": [
+        "Input validated",
+        "model loaded once using lifespan",
+        "evaluation metrics documented",
+        "no real personnel data."
+      ],
+      "quiz": [
+        {
+          "question": "What is an inference endpoint for?",
+          "options": [
+            "Create Git branch",
+            "Return predictions from trained model",
+            "Train every request",
+            "Store raw credentials"
+          ],
+          "answer": 1,
+          "explanation": "Inference applies a trained model."
+        },
+        {
+          "question": "Why split train and test data?",
+          "options": [
+            "Delete all labels",
+            "Encrypt model",
+            "Evaluate generalization on unseen examples",
+            "Train on test data too"
+          ],
+          "answer": 2,
+          "explanation": "Holdout evaluation estimates performance."
+        },
+        {
+          "question": "What is a preprocessing pipeline for?",
+          "options": [
+            "Disable validation",
+            "Serve static CSS",
+            "Make all predictions true",
+            "Apply consistent transforms and model"
+          ],
+          "answer": 3,
+          "explanation": "Consistent preprocessing avoids training-serving mismatch."
+        },
+        {
+          "question": "What kind of data should demo use?",
+          "options": [
+            "Synthetic/non-sensitive",
+            "Private employee payroll",
+            "Passwords",
+            "Unlicensed personal records"
+          ],
+          "answer": 0,
+          "explanation": "Synthetic data supports safe learning."
+        },
+        {
+          "question": "What does model version identify?",
+          "options": [
+            "API font",
+            "Artifact/revision used for prediction",
+            "User JWT secret",
+            "Database host"
+          ],
+          "answer": 1,
+          "explanation": "Version records provenance."
+        },
+        {
+          "question": "When should trusted model load occur?",
+          "options": [
+            "After each response",
+            "In client HTML",
+            "Application startup",
+            "Every request always"
+          ],
+          "answer": 2,
+          "explanation": "Load once to avoid repeated expensive work."
+        },
+        {
+          "question": "Which schema should /predict use?",
+          "options": [
+            "Unvalidated raw text always",
+            "Password hash",
+            "Secret key",
+            "Validated numeric features"
+          ],
+          "answer": 3,
+          "explanation": "Typed inputs prevent malformed inference."
+        },
+        {
+          "question": "Why avoid untrusted pickle/joblib artifacts?",
+          "options": [
+            "They may execute code on loading",
+            "They are always encrypted",
+            "They contain only text",
+            "They cannot contain objects"
+          ],
+          "answer": 0,
+          "explanation": "Deserialization can execute arbitrary code."
+        },
+        {
+          "question": "Which metric applies to numeric regression?",
+          "options": [
+            "Number of routers",
+            "MAE",
+            "Accuracy only",
+            "HTTP 200"
+          ],
+          "answer": 1,
+          "explanation": "MAE measures average absolute error."
+        },
+        {
+          "question": "What is a limitation of synthetic salary demo?",
+          "options": [
+            "Perfectly accurate",
+            "Requires no evaluation",
+            "Not valid for real compensation decisions",
+            "Always unbiased"
+          ],
+          "answer": 2,
+          "explanation": "Synthetic demonstrations lack real-world validity."
+        }
+      ],
+      "doc": "https://scikit-learn.org/stable/getting_started.html",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 0,
+      "end": null,
+      "youtube": null,
+      "extra": true
+    },
+    {
+      "id": 21,
+      "title": "Final portfolio & assessment",
+      "summary": "Finish authentication, prediction persistence, Docker and tests. Document inputs, limitations, metrics and model version. Treat the model as a learning demo. Record a short walkthrough and practice explaining architectural tradeoffs.",
+      "objectives": [
+        "Model deployment",
+        "prediction history and technical interview"
+      ],
+      "notes": [
+        "Finish authentication, prediction persistence, Docker and tests. Document inputs, limitations, metrics and model version. Treat the model as a learning demo. Record a short walkthrough and practice explaining architectural tradeoffs.",
+        "Starter reference (adapt to your project):\nfrom contextlib import asynccontextmanager\n@asynccontextmanager\nasync def lifespan(app):\n    app.state.model = load_trusted_model()\n    yield\n# app = FastAPI(lifespan=lifespan)"
+      ],
+      "exercises": [
+        {
+          "title": "Protect prediction endpoints",
+          "task": "Implement or demonstrate: Protect prediction endpoints. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Store prediction history per owner",
+          "task": "Implement or demonstrate: Store prediction history per owner. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Write validation and auth tests",
+          "task": "Implement or demonstrate: Write validation and auth tests. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Add Docker configuration",
+          "task": "Implement or demonstrate: Add Docker configuration. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        },
+        {
+          "title": "Explain design tradeoffs in README",
+          "task": "Implement or demonstrate: Explain design tradeoffs in README. Record commands, code and observed results.",
+          "hint": "Use the lesson notes and official documentation. Start with the smallest test case.",
+          "criteria": "Demonstrate correct behavior and at least one relevant boundary or failure case."
+        }
+      ],
+      "project": "PredictAI · Final release: Finish all three repositories and a demo walkthrough.",
+      "criteria": [
+        "Prediction history is scoped to users",
+        "tests pass",
+        "deployment instructions and model limitations are clear."
+      ],
+      "quiz": [
+        {
+          "question": "How should prediction history be scoped?",
+          "options": [
+            "Authenticated owner",
+            "All users by default",
+            "Public DB dump",
+            "Query chosen owner"
+          ],
+          "answer": 0,
+          "explanation": "Private records need ownership checks."
+        },
+        {
+          "question": "Why record model version with predictions?",
+          "options": [
+            "Skip evaluation",
+            "Trace outputs to model artifact",
+            "Disclose credentials",
+            "Store passwords"
+          ],
+          "answer": 1,
+          "explanation": "Version makes outputs reproducible."
+        },
+        {
+          "question": "What is lifespan used for?",
+          "options": [
+            "Vote counts",
+            "SQL alias",
+            "Startup and shutdown resources",
+            "Router tags"
+          ],
+          "answer": 2,
+          "explanation": "Lifespan manages application resources."
+        },
+        {
+          "question": "What must README explain?",
+          "options": [
+            "Real private keys",
+            "Only screenshots",
+            "Undocumented assumptions",
+            "Setup, usage, limitations and tests"
+          ],
+          "answer": 3,
+          "explanation": "Documentation supports review and reproducibility."
+        },
+        {
+          "question": "Which prediction error should return validation feedback?",
+          "options": [
+            "Malformed input",
+            "Valid input",
+            "Healthy model",
+            "Expected result"
+          ],
+          "answer": 0,
+          "explanation": "Schemas reject invalid data."
+        },
+        {
+          "question": "What helps reproduce container deployment?",
+          "options": [
+            "A browser bookmark",
+            "Dockerfile and dependency lock/config",
+            "Only sample screenshot",
+            "Local absolute secret path"
+          ],
+          "answer": 1,
+          "explanation": "Build artifacts and config document requirements."
+        },
+        {
+          "question": "What should final project test verify?",
+          "options": [
+            "All passwords in logs",
+            "Only CSS colors",
+            "Authentication and model input behavior",
+            "Only page title"
+          ],
+          "answer": 2,
+          "explanation": "Tests should cover critical API behavior."
+        },
+        {
+          "question": "How to present model limitations?",
+          "options": [
+            "Guarantee correctness",
+            "Hide evaluation",
+            "Claim real-world salary accuracy",
+            "Document training assumptions and appropriate use"
+          ],
+          "answer": 3,
+          "explanation": "Transparent limitations prevent misleading claims."
+        },
+        {
+          "question": "What is a good technical interview explanation?",
+          "options": [
+            "Justify tradeoffs and demonstrate tests",
+            "Copy unrelated code",
+            "Hide failures",
+            "Describe only UI"
+          ],
+          "answer": 0,
+          "explanation": "Reasoned explanation demonstrates engineering skill."
+        },
+        {
+          "question": "What should a portfolio release include?",
+          "options": [
+            "Unverified claims",
+            "Runnable documented repo and passing tests",
+            "Only video link",
+            "Private payroll"
+          ],
+          "answer": 1,
+          "explanation": "Reviewers need reproducible evidence."
+        }
+      ],
+      "doc": "https://fastapi.tiangolo.com/advanced/events/",
+      "study_minutes": 270,
+      "video_id": "youtube",
+      "video_name": "freeCodeCamp · Python API Development",
+      "start": 0,
+      "end": null,
+      "youtube": null,
+      "extra": true
+    }
+  ],
+  "progress": {}
+}

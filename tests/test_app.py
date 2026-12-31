@@ -18,6 +18,17 @@ class TestLocal(unittest.TestCase):
     def tearDownClass(cls):
         cls.client.__exit__(None,None,None)
         TMP.cleanup()
+    def test_course_stats_week_summary(self):
+        p={
+            "lessons":[{"study_minutes":10},{"study_minutes":20},{"study_minutes":30}],
+            "progress":{
+                "1":{"day":1,"complete":True},
+                "3":{"day":3,"complete":True},
+            },
+        }
+        stats=lf.course_stats(p)
+        self.assertEqual(stats["weekly"]["weeks"],[{"id":1,"minutes":40}])
+        self.assertEqual(stats["weekly"]["minutes"],40)
     def test_demo_quizzes_and_progress(self):
         c=self.client.get('/api/courses/fastapi-demo').json()
         self.assertEqual(len(c['lessons']),21)

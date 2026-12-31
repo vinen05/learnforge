@@ -1253,6 +1253,14 @@ def progress(cid:str,day:str,body:Progress):
         state.update(values);save_course(p)
         return state
 
+def _within_last_days(activity_date, days):
+    try:
+        recorded=datetime.fromisoformat(activity_date).date()
+    except (TypeError,ValueError):
+        return False
+    today=datetime.now().date()
+    return today-timedelta(days=days-1)<=recorded<=today
+
 def course_stats(p):
     """Compute gamification stats (streak, XP, badges) from a course payload.
 
@@ -1290,8 +1298,21 @@ def course_stats(p):
         lesson=p["lessons"][day_id-1] if day_id and isinstance(day_id,int) and 1<=day_id<=len(p["lessons"]) else None
         minutes+=((lesson or {}).get("study_minutes") or 0)
     weekly_minutes=sum(1 for a in activity if _within_last_days(a,7))
+    weeks=[]
+    for w in range(1,(len(p["lessons"])//7)+2):
+        start=(w-1)*7
+        if start>=len(p["lessons"]):
+            continue
+        week_minutes=0
+        for i in range(7):
+            index=start+i
+            if index>=len(p["lessons"]):
+                break
+            if p.get("progress",{}).get(str(index+1),{}).get("complete"):
+                week_minutes+=((p["lessons"][index] or {}).get("study_minutes") or 0)
+        weeks.append({"id":w,"minutes":week_minutes})
     week_summary={
-        "weeks":[{"id":w,"minutes":sum(((p["lessons"][(w-1)*7+i] or {}).get("study_minutes") or 0) for i in range(7) if (w-1)*7+i<len(p["lessons"]) and p.get("progress",{}).get(str((w-1)*7+i+1),{}).get("complete")))} for w in range(1,(len(p["lessons"])//7)+2) if w*7-1<len(p["lessons"]) or (w-1)*7<len(p["lessons"])][:12],
+        "weeks":weeks[:12],
         "minutes":minutes,
         "quiz_average":round(sum(scores)/len(scores)) if scores else None,
         "studies_this_week":weekly_minutes,

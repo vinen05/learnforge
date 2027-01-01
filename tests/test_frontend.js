@@ -59,5 +59,9 @@ assert(statusBox(pl).includes('1 of 2 discovered videos captioned'));assert(stat
 assert(statusBox({...pl,videos:[],blocked_video_id:null}).includes('playlist-links-form'));
 assert(statusBox({...pl,status:'ready',videos:[pv[0],{...pv[1],caption_status:'skipped'}]}).includes('1 skipped'));
 quizReview={week:1,title:'Week 1 review',days:[1,2,3],quiz:demo.lessons[0].quiz};renderLesson();assert(main.innerHTML.includes('Weekly knowledge check'));
+assert(statusBox(pl).includes('Show planned generation structure'));
+assert(previewMarkup({total_days:3,ready:1,days:[{day:1,source:'0–303s of source'}],estimated_remaining_seconds:900}).includes('3 planned days'));
+quizReview=null;day=demo.lessons[0].id;course={...demo,ai_regenerating:demo.lessons[0].id,lessons:[{...demo.lessons[0],generated_by:{provider_name:'FreeLLMAPI',model:'auto'}}]};renderLesson();assert(main.innerHTML.includes('Regenerating day '));
+course.ai_regenerating=null;renderLesson();assert(main.innerHTML.includes('Regenerate day'));
 console.log('All frontend smoke checks passed.');
 `,context);

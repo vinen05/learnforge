@@ -40,7 +40,9 @@ This is a **local, single-user FastAPI video-learning studio**. Key design princ
 
 - **Lesson Content schema** (`LessonContent`): Each lesson has objectives, notes (with optional starter reference code), 3–5 exercises (title, task, hint, criteria), a project milestone, and 10 distinct MCQs with four options and explanations. `Exercise` model validates distinct options; `Question` validates distinct questions.
 
-- **Frontend** (`static/`): Vanilla-JS SPA, no build step. Three files (`index.html`, `style.css`, `app.js`) served directly from disk. Icon system uses inline SVG sprite. Course list filter state (`courseView`: `'ready'`, `'progress'`, or `'all'`); completed view shows only `status==='ready'` courses; in-progress shows everything else.
+- **Frontend** (`static/`): Vanilla-JS SPA, no build step. Three files (`index.html`, `style.css`, `app.js`) served directly from disk. Icon system uses inline SVG sprite. Font system uses Inter/JetBrains Mono variable fonts (self-hosted in `static/fonts/`). Course list filter state (`courseView`: `'ready'`, `'progress'`, or `'all'`); completed view shows only `status==='ready'` courses; in-progress shows everything else.
+
+- **Assets**: Tabler Icons (60+ icons in `static/icons/tabler-sprite.svg`), Inter variable fonts, JetBrains Mono for code blocks. Run `scripts/download-assets.sh` to update icons/fonts.
 
 - **Exercise scratchpad**: Learners save code in a textarea per exercise; the app stores `code` in `progress[day]`. The code is never executed (security); the practice lab UI shows a `Show hint` details element and supports code save persistence. The `/api/courses/{cid}/check-exercise` endpoint provides a static heuristic plausibility check (strips markdown fences, reports empty/comment-only/print-only/stub code and Python syntax errors, but never executes).
 
@@ -57,5 +59,20 @@ This is a **local, single-user FastAPI video-learning studio**. Key design princ
 - **Moment-linked quizzes**: each MCQ carries a `timestamp` (seconds) aligned to the source moment; wrong answers show a "Replay moment" button that seeks the player.
 - **Placement test**: `/api/courses/{cid}/placement` samples questions across lessons and skips mastered days; outline marks them as skipped.
 - **Daily learning plan**: "Study today" card on the course page and dashboard with estimated time and Start buttons.
-- **Notes**: free-form per-lesson notes auto-save; timestamped pinned notes and markdown export planned.
+- **Notes**: free-form per-lesson notes auto-save; pinned notes to source moments (`progress.pinned_notes:[{timestamp,text}]`); "Replay pinned note" seek button in notes panel; export markdown (`GET /api/courses/{cid}/export?fmt=md`).
 - **Library & analytics**: course momentum (streaks, XP, badges, certificate), weekly summary.
+- **Generation robustness**: ETA surfaced in the status box (per-day `ai_timings`); "Regenerate day" button in the lesson footer (`POST /api/courses/{cid}/regenerate/{day}`) rewrites one lesson in place via a worker thread that reuses the approved provider route; "Show planned generation structure" preview (`GET /api/courses/{cid}/generation-preview`) splits cached source into days without generating.
+
+## Agent Team for Faster Development
+
+This project has a specialized team of AI agents in `agents/`:
+
+| Agent | Description |
+|-------|-------------|
+| `learnlab-architect` | System design, invariants, cross-component integration |
+| `learnlab-backend` | FastAPI routes, SQLite payload, generation pipeline |
+| `learnlab-frontend` | Vanilla JS SPA, video player, lesson UI |
+| `learnlab-qa` | Test coverage, security, edge cases |
+| `learnlab-ai` | Lesson generation quality, AI providers |
+
+Simply describe your task - I'll route to the appropriate agent automatically.

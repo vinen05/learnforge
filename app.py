@@ -270,6 +270,11 @@ class Exercise(BaseModel):
     hint: str=Field(min_length=3,max_length=1000)
     criteria: str=Field(min_length=4,max_length=1000)
 
+class PinnedNote(BaseModel):
+    """A learner note pinned to a moment in the source (whole seconds)."""
+    timestamp: int=Field(ge=0)
+    text: str=Field(min_length=2,max_length=2000)
+
 class TutorAnswer(BaseModel):
     lesson:int=Field(ge=1)
     question:str=Field(min_length=2,max_length=2000)
@@ -721,6 +726,135 @@ def generation_router(cid,course,primary):
     # Durable jobs restore their approved route and per-model cooldowns.
     return router
 
+def eta_message(day,total,course=None):
+    """Actionable status line with an estimate of remaining generation time."""
+    base=f"Generating Day {day} of {total}"
+    durations=((course or {}).get("ai_timings") or [])
+    if not durations: return base+" · warming up"
+    avg=sum(durations)/len(durations)
+    if day>=total: return base+" · finishing"
+    remaining=(total-day+1)*avg
+    if remaining<90: return base+" · about to finish"
+    hours=int(remaining//3600); minutes=int(remaining%3600//60) or 1
+    label=(hours and f"{hours}h ") + f"{minutes}m"
+    return base+f" · est. {label} remaining"
+
+def rebuild_day_windows(cid, p):
+    """Reconstruct per-day windows from cached transcripts (no re-download).
+
+    Raises an actionable error if a cache is missing so regeneration never
+    silently re-fetches captions the course no longer has."""
+    playlist = p.get("source") == "youtube_playlist"
+    vmins = p.get("video_minutes", 25)
+    all_windows = []
+    for file in p["videos"]:
+        if playlist and file.get("caption_status") == "skipped":
+            continue
+        if file.get("youtube"):
+            t = youtube_transcription(cid, file)
+        else:
+            t = transcription(cid, file, p.get("whisper", "base"))
+        if not t.get("segments"):
+            raise RuntimeError(f"Source text for “{file['name']}” is no longer cached.")
+        for w in plan_windows(t, vmins):
+            all_windows.append((file, w))
+    day_windows = plan_playlist_days(all_windows, vmins) if playlist else [w for _, w in all_windows]
+    if not day_windows:
+        raise RuntimeError("No cached source text remains to rebuild the day windows.")
+    return day_windows
+
+def regenerate_day_worker(cid, day):
+    """Regenerate a single saved lesson in place, reusing the course's route."""
+    with LOCK: RUNNING.add(cid)
+    try:
+        with GENERATION_LOCK:
+            if STOP.is_set(): return
+            p = get_course(cid)
+            if day < 1 or day > len(p["lessons"]): return
+            if p.get("ai_regenerating") != day:
+                # Another regeneration started or was cancelled
+                with LOCK:
+                    current = get_course(cid); current["ai_regenerating"] = None
+                    current["message"] = "Regeneration cancelled: requested day no longer matches."
+                    save_course(current)
+                return
+            provider = get_provider(p.get("provider_id", "ollama"))
+            if provider["remote"] and not p.get("provider_consent"):
+                with LOCK:
+                    current = get_course(cid); current["ai_regenerating"]=None
+                    current["message"]="Regeneration cancelled: confirm transcript sharing first."
+                    save_course(current)
+                return
+            try:
+                day_windows = rebuild_day_windows(cid, p)
+            except Exception as exc:
+                with LOCK:
+                    current = get_course(cid); current["ai_regenerating"]=None
+                    current["message"]="Regeneration failed: "+str(exc)[:300]
+                    save_course(current)
+                return
+            if day > len(day_windows):
+                with LOCK:
+                    current = get_course(cid); current["ai_regenerating"]=None
+                    current["message"]="Regeneration skipped: source no longer produces this many days."
+                    save_course(current)
+                return
+            w = day_windows[day - 1]
+            use_router = bool(p.get("failover")) or recovery_for(p)["enabled"]
+            others = [l for i, l in enumerate(p["lessons"]) if i != day - 1]
+            past = "; ".join(x["title"] + " — " + x["project"][:180] for x in others)
+            patch_course(cid, ai_regenerating=day, message=f"Regenerating Day {day} · reusing the approved provider route")
+            started = time.monotonic()
+            router = generation_router(cid, p, provider) if use_router else None
+            try:
+                if router:
+                    lesson, target = router.generate(day, w, past)
+                    used = router.profiles[target[0]]
+                    gen_by = {"provider_id": used["id"], "provider_name": used["name"], "model": target[1]}
+                else:
+                    lesson = generate_lesson(p["model"], p["title"], w, past, p["study_minutes"], day, **({"provider": provider} if provider["id"] != "ollama" else {}))
+                    gen_by = {"provider_id": provider["id"], "provider_name": provider["name"], "model": p["model"]}
+                import random
+                rng = random.Random(cid + "reg" + str(day))
+                for q in lesson["quiz"]:
+                    order = list(range(4)); rng.shuffle(order)
+                    q["answer"] = order.index(q["answer"]); q["options"] = [q["options"][i] for i in order]
+                # Replace only the AI-authored content; keep media fields intact.
+                old = p["lessons"][day - 1]
+                new = dict(old)
+                for key in ("title", "summary", "objectives", "notes", "exercises", "project", "criteria", "quiz"):
+                    if key in lesson: new[key] = lesson[key]
+                new["generated_by"] = gen_by
+                new["regenerated_at"] = datetime.now(timezone.utc).isoformat()
+                with LOCK:
+                    current = get_course(cid)
+                    current["lessons"][day - 1] = new
+                    current["ai_regenerating"] = None
+                    current["content_rev"] = int(current.get("content_rev", 0)) + 1
+                    current["ai_timings"] = ((current.get("ai_timings") or []) + [time.monotonic() - started])[-40:]
+                    current["ai_active"] = {"provider_id": gen_by["provider_id"], "provider_name": gen_by["provider_name"], "model": gen_by["model"]}
+                    current["ai_events"] = (current.get("ai_events", []) + [{"time": datetime.now(timezone.utc).isoformat(), "day": day, "provider_id": gen_by["provider_id"], "provider_name": gen_by["provider_name"], "model": gen_by["model"], "event": "success", "message": "Single-day lesson regenerated."}])[-120:]
+                    current["message"] = f"Day {day} regenerated · {gen_by['provider_name']} / {gen_by['model']}"
+                    save_course(current)
+            except RetryLater:
+                with LOCK:
+                    current = get_course(cid); current["ai_regenerating"]=None
+                    current["message"]="Regeneration deferred: the approved models are cooling down. Try again shortly."
+                    save_course(current)
+            except ai.ProviderFailure as exc:
+                with LOCK:
+                    current = get_course(cid); current["ai_regenerating"]=None
+                    current["message"]="Regeneration failed: "+str(exc)[:300]+" · the saved lesson is unchanged."
+                    save_course(current)
+            except Exception as exc:
+                with LOCK:
+                    current = get_course(cid); current["ai_regenerating"]=None
+                    detail=str(exc)[:300] or type(exc).__name__
+                    current["message"]="Regeneration failed: "+detail+" · the saved lesson is unchanged."
+                    save_course(current)
+    finally:
+        with LOCK: RUNNING.discard(cid)
+
 def job(cid):
     try:
         with GENERATION_LOCK:
@@ -783,13 +917,15 @@ def job(cid):
                 raise RuntimeError("No captioned videos remain to build a course.")
             patch_course(cid,total_days=len(day_windows),status="generating",message="Generating daily lessons",blocked_video_id=None)
             p=get_course(cid)
+            if not p["lessons"]: patch_course(cid,ai_timings=[])
             router=generation_router(cid,p,provider) if use_router else None
             existing=p["lessons"]
             if len(existing)>len(day_windows): raise RuntimeError("Saved lessons do not match available video segments.")
             for index in range(len(existing),len(day_windows)):
                 checkpoint(cid)
                 w=day_windows[index]
-                patch_course(cid,message=f"Generating Day {index+1} of {len(day_windows)}")
+                patch_course(cid,message=eta_message(index+1,len(day_windows),p))
+                started=time.monotonic()
                 past="; ".join(x["title"]+" — "+x["project"][:180] for x in existing)
                 if router:
                     lesson,target=router.generate(index+1,w,past)
@@ -816,11 +952,13 @@ def job(cid):
                     if len(current["lessons"])!=index:
                         raise RuntimeError("Generation checkpoint changed unexpectedly; resume to reconcile.")
                     current["lessons"].append(lesson)
+                    current["ai_timings"]=((current.get("ai_timings") or [])+[time.monotonic()-started])[-40:]
                     current["retry_streak"]=0
                     current["next_retry_at"]=None
                     current["last_retry_reason"]=None
                     save_course(current)
                     existing=current["lessons"]
+                    p["ai_timings"]=current.get("ai_timings") or []
             checkpoint(cid)
             skipped=sum(f.get("caption_status")=="skipped" for f in p["videos"]) if playlist else 0
             incomplete=playlist and p.get("playlist_reported_count",len(p["videos"]))>len(p["videos"])
@@ -1153,6 +1291,54 @@ def resume(cid:str,body:Resume):
         enqueue(cid)
     return {"ok":True}
 
+@app.post("/api/courses/{cid}/regenerate/{day}")
+def regenerate_day(cid:str,day:int):
+    """Regenerate one saved lesson in place, reusing the course's provider route.
+
+    Runs in a worker thread so the request returns immediately; the day content
+    is only swapped when a validated lesson comes back. Other days are untouched."""
+    if day < 1: raise HTTPException(400,"Day must be 1 or greater.")
+    with LOCK:
+        p = get_course(cid)
+        if day > len(p["lessons"]):
+            raise HTTPException(404,"There is no saved lesson on that day to regenerate.")
+        if p.get("ai_regenerating") or cid in RUNNING:
+            raise HTTPException(409,"Another day is already being regenerated. Try again when it finishes.")
+        patch_course(cid, ai_regenerating=day, message=f"Regenerating Day {day} · reusing the approved provider route")
+    threading.Thread(target=regenerate_day_worker, args=(cid, day), name=f"regen-{cid}", daemon=True).start()
+    return {"ok": True, "day": day}
+
+@app.get("/api/courses/{cid}/generation-preview")
+def generation_preview(cid:str):
+    """Show the planned day structure (source per day) without generating content.
+
+    Reads only cached transcripts; raises an actionable 409 when the source
+    text is not yet available so the caller can fall back to the job message."""
+    with LOCK:
+        p = get_course(cid)
+        if p["status"] in ACTIVE:
+            raise HTTPException(409,"Preview is available only while the course is not generating.")
+        if not p["videos"]:
+            raise HTTPException(409,"No source videos are attached to this course.")
+        try:
+            day_windows = rebuild_day_windows(cid, p)
+        except Exception as exc:
+            raise HTTPException(409,str(exc)) from None
+    days = []
+    for i, w in enumerate(day_windows, 1):
+        if w.get("clips"):
+            label = f"{len(w['clips'])} clips · " + " / ".join(c["video_name"] for c in w["clips"])
+        else:
+            label = f"{w.get('start',0):.0f}–{w.get('end',0):.0f}s of source"
+        days.append({"day": i, "source": label, "segments": len(w.get("segments") or []) or len(w.get("clips") or [])})
+    timings = p.get("ai_timings") or []
+    eta = None
+    if timings:
+        avg = sum(timings) / len(timings)
+        remaining = max(0, len(day_windows) - len(p["lessons"])) * avg
+        eta = int(remaining)
+    return {"ready": len(p["lessons"]), "total_days": len(day_windows), "days": days, "estimated_remaining_seconds": eta}
+
 @app.post("/api/courses/{cid}/pause")
 def pause_course(cid:str):
     with LOCK:
@@ -1226,6 +1412,7 @@ class Progress(BaseModel):
     bookmark:bool|None=None
     note:str|None=Field(default=None,max_length=40000)
     code:dict[str,str]|None=None
+    pinned_notes:list[PinnedNote]|None=Field(default=None,max_length=100)
     answers:dict[str,int]|None=None
     submitted:bool|None=None
     complete:bool|None=None
@@ -1292,6 +1479,12 @@ def course_stats(p):
     if p.get("total_days") and len(completed)>=p["total_days"]: badges.append({"id":"done","label":"Finished","desc":"Complete every lesson"})
     certificate=bool(p.get("total_days") and len(completed)>=p["total_days"])
     scores=[d["score"] for d in days if d.get("score") is not None]
+    lessons=p.get("lessons",[])
+    completed_keys={k for k in day_keys if progress.get(k,{}).get("complete")}
+    minutes=sum((lessons[int(k)-1].get("study_minutes") or 0) for k in completed_keys if 1<=int(k)<=len(lessons))
+    # Activity in the last 7 days (calendar days, from stored activity log).
+    cutoff=(datetime.now().date()-timedelta(days=6)).isoformat()
+    studies_this_week=sum(1 for a in activity if a>=cutoff)
     minutes=0
     for d in completed:
         day_id=d.get("day") or None
@@ -1312,10 +1505,14 @@ def course_stats(p):
                 week_minutes+=((p["lessons"][index] or {}).get("study_minutes") or 0)
         weeks.append({"id":w,"minutes":week_minutes})
     week_summary={
+        "weeks":[
+            {"id":w,"minutes":sum((lessons[i].get("study_minutes") or 0) for i in range((w-1)*7,min(w*7,len(lessons))) if progress.get(str(i+1),{}).get("complete"))}
+            for w in range(1,(len(lessons)+6)//7+1)
+        ],
         "weeks":weeks[:12],
         "minutes":minutes,
         "quiz_average":round(sum(scores)/len(scores)) if scores else None,
-        "studies_this_week":weekly_minutes,
+        "studies_this_week":studies_this_week,
     }
     return {"xp":xp,"streak":streak,"completed":len(completed),"total":p.get("total_days",len(p["lessons"])),"badges":badges,"certificate":certificate,"weekly":week_summary}
 
@@ -1337,6 +1534,51 @@ def stats():
 @app.get("/api/courses/{cid}/stats")
 def course_stats_endpoint(cid:str):
     return course_stats(get_course(cid))
+
+@app.get("/api/courses/{cid}/export")
+def export_progress(cid:str,fmt:str="json"):
+    """Export study progress as JSON (full detail), CSV (one row per day), or Markdown notes."""
+    p=get_course(cid)
+    lessons=p.get("lessons",[])
+    progress=p.get("progress",{})
+    if fmt=="md":
+        out=["# "+(p.get("title") or cid)+" — study notes","","> Exported "+datetime.now(timezone.utc).strftime("%Y-%m-%d")+" · Learnforge local workspace",""]
+        has_any=False
+        for i,l in enumerate(lessons,1):
+            d=progress.get(str(i),{})
+            note=(d.get("note") or "").strip()
+            pinned=d.get("pinned_notes") or []
+            if not note and not pinned: continue
+            has_any=True
+            out.append("## Day "+str(i)+" — "+l.get("title",""))
+            out.append("")
+            if pinned:
+                out.append("**Pinned to the video**")
+                out.append("")
+                for pn in sorted(pinned,key=lambda x:x.get("timestamp",0)):
+                    mm,ss=divmod(int(pn.get("timestamp",0)),60)
+                    out.append("- `["+str(mm)+":"+str(ss).zfill(2)+"]` "+pn.get("text","").replace("\n"," "))
+                out.append("")
+            if note:
+                out.append(note)
+                out.append("")
+        if not has_any:
+            out += ["_No notes saved yet._",""]
+        body="\n".join(out)
+        return Response(body,media_type="text/markdown",headers={"Content-Disposition":'attachment; filename="learnforge-'+cid+'-notes.md"'})
+    if fmt=="csv":
+        import csv,io
+        buf=io.StringIO()
+        w=csv.writer(buf)
+        w.writerow(["day","title","complete","watched","project_done","done_exercises","score","submitted"])
+        for i,l in enumerate(lessons):
+            d=progress.get(str(i+1),{})
+            w.writerow([i+1,l.get("title",""),bool(d.get("complete")),bool(d.get("watch")),bool(d.get("project_done")),"|".join(map(str,d.get("done_exercises") or [])),d.get("score"),bool(d.get("submitted"))])
+        return Response(buf.getvalue(),media_type="text/csv",headers={"Content-Disposition":'attachment; filename="learnforge-'+cid+'.csv"'})
+    payload={"id":cid,"title":p.get("title"),"model":p.get("model"),"total_days":p.get("total_days"),
+             "progress":{k:v for k,v in progress.items() if k.isdigit() or k.startswith("week-")},
+             "stats":course_stats(p)}
+    return Response(json.dumps(payload,indent=2),media_type="application/json",headers={"Content-Disposition":'attachment; filename="learnforge-'+cid+'.json"'})
 
 @app.get("/api/courses/{cid}/certificate")
 def certificate(cid:str,download:bool=False):

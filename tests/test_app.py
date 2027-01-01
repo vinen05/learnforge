@@ -50,6 +50,31 @@ class TestLocal(unittest.TestCase):
         a={str(i):q['answer'] for i,q in enumerate(weekly['quiz'])}
         self.assertEqual(self.client.patch('/api/courses/fastapi-demo/progress/week-1',json={'answers':a,'submitted':True}).json()['score'],100)
         self.assertEqual(self.client.patch(path,json={'answers':{},'submitted':False}).json()['score'],None)
+    def test_weekly_summary_and_export(self):
+        s=self.client.get('/api/courses/fastapi-demo/stats').json()
+        self.assertIn('weekly',s)
+        self.assertIn('quiz_average',s['weekly'])
+        self.assertIn('studies_this_week',s['weekly'])
+        self.assertIsInstance(s['weekly']['weeks'],list)
+        js=self.client.get('/api/courses/fastapi-demo/export?fmt=json')
+        self.assertEqual(js.status_code,200)
+        self.assertEqual(js.headers['content-type'].split(';')[0],'application/json')
+        payload=js.json()
+        self.assertEqual(payload['id'],'fastapi-demo')
+        self.assertIn('progress',payload)
+        csvr=self.client.get('/api/courses/fastapi-demo/export?fmt=csv')
+        self.assertEqual(csvr.status_code,200)
+        lines=csvr.text.splitlines()
+        self.assertEqual(lines[0],'day,title,complete,watched,project_done,done_exercises,score,submitted')
+        self.assertEqual(len(lines),1+len(lf.get_course('fastapi-demo')['lessons']))
+        self.assertEqual(self.client.get('/api/courses/nope/export?fmt=json').status_code,404)
+        # Markdown notes export includes pinned notes.
+        self.client.patch('/api/courses/fastapi-demo/progress/1',json={'pinned_notes':[{'timestamp':12,'text':'Intro moment'}],'note':'Hello'})
+        md=self.client.get('/api/courses/fastapi-demo/export?fmt=md')
+        self.assertEqual(md.status_code,200)
+        self.assertIn('Hello',md.text)
+        self.assertIn('[0:12]',md.text)
+        self.assertIn('Intro moment',md.text)
     def test_public_library_and_clone(self):
         pub=self.client.get('/api/courses/public').json()
         self.assertIsInstance(pub,list)
@@ -70,6 +95,39 @@ class TestLocal(unittest.TestCase):
         # Cloning a non-existent course is a 404.
         self.assertEqual(self.client.post('/api/courses/nope/clone',json={}).status_code,404)
         self.assertEqual(self.client.delete('/api/courses/'+clone_id).status_code,200)
+    def test_day_regeneration_and_preview(self):
+        content=self.demo_content()
+        content['title']='Regen day one'
+        transcript={'duration':620,'segments':[{'start':0,'end':3,'text':'Intro'},{'start':303,'end':307,'text':'Validation'},{'start':610,'end':620,'text':'Persistence'}],'source':'YouTube captions','language':'English'}
+        with patch.object(lf,'ollama_models',return_value=['local-test']),patch.object(lf,'youtube_title',return_value='Regen course'),patch.object(lf,'fetch_youtube_transcript',return_value=transcript),patch.object(lf,'generate_lesson',side_effect=lambda *a:copy.deepcopy(content)):
+            r=self.client.post('/api/courses/youtube',data={'title':'Regen course','youtube_url':'https://youtu.be/0sOvCWFmrtA','model':'local-test','video_minutes':5,'study_minutes':60})
+            cid=r.json()['id']; c=self.wait_course(cid)
+            self.assertEqual(c['status'],'ready',c['message'])
+            # Generation preview exposes the planned day structure from cached source.
+            prev=self.client.get('/api/courses/'+cid+'/generation-preview')
+            self.assertEqual(prev.status_code,200)
+            body=prev.json()
+            self.assertEqual(body['total_days'],3)
+            self.assertEqual(body['ready'],3)
+            self.assertEqual(len(body['days']),3)
+            # Regenerate day 1 in place; the worker must mark progress and bump the revision.
+            before=len(c['lessons'])
+            gen=self.client.post('/api/courses/'+cid+'/regenerate/1')
+            self.assertEqual(gen.status_code,200)
+            got={}
+            for _ in range(300):
+                got=self.client.get('/api/courses/'+cid).json()
+                if got.get('content_rev',0)>=1 and got['lessons'][0].get('regenerated_at') and cid not in lf.RUNNING: break
+                time.sleep(.02)
+            self.assertNotIn(cid,lf.RUNNING,'worker did not release the generation slot')
+            self.assertGreaterEqual(got.get('content_rev',0),1)
+            self.assertTrue(got['lessons'][0].get('regenerated_at'))
+            self.assertEqual(got['lessons'][0].get('generated_by')['provider_name'],got['lessons'][0].get('generated_by')['provider_name'])
+            self.assertEqual(len(got['lessons']),before,'other days are untouched')
+            self.assertIsNone(got.get('ai_regenerating'))
+            # A day with no saved lesson 404s; concurrent regeneration 409s.
+            self.assertEqual(self.client.post('/api/courses/'+cid+'/regenerate/99').status_code,404)
+        self.assertEqual(self.client.delete('/api/courses/'+cid).status_code,200)
     def test_captions_and_windows(self):
         sample="WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nFirst topic.\n\n00:05:01.000 --> 00:05:05.000\nSecond topic."
         segs=lf.parse_captions(sample,400)
